@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Planner & Organizer System — Non-Operational Prototype (CSE307)</title>
+  <style>
+    :root {
+      --primary: #8b263e;
+      --primary-dark: #68192c;
+      --accent: #d49a3a;
+      --bg: #f8f6f4;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --border: #e5e0dc;
+      --success: #1f7a4c;
+      --warning: #b86e00;
+      --danger: #b42318;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* Top Prototype Banner & Navbar */
+    .proto-banner {
+      background: #1e1e24; color: #f4f4f6; font-size: 12px; padding: 6px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .proto-badge { background: var(--accent); color: #111; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+
+    header {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 8px; background: var(--primary);
+      color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px;
+    }
+    .brand h1 { font-size: 18px; color: var(--primary); }
+    .brand p { font-size: 12px; color: var(--muted); }
+
+    .role-switcher { display: flex; align-items: center; gap: 8px; background: #f1ece9; padding: 6px 12px; border-radius: 8px; }
+    .role-switcher label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .role-switcher select {
+      border: 1px solid var(--border); background: #fff; padding: 5px 10px;
+      border-radius: 6px; font-weight: 600; color: var(--primary); cursor: pointer;
+    }
+
+    /* Main Layout */
+    .layout { display: flex; flex: 1; }
+    aside {
+      width: 240px; background: var(--card); border-right: 1px solid var(--border);
+      padding: 20px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .nav-btn {
+      text-align: left; background: transparent; border: none; padding: 10px 14px;
+      border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-btn:hover { background: #f5eff1; color: var(--primary); }
+    .nav-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+    .nav-tag { font-size: 10px; opacity: 0.75; }
+
+    main { flex: 1; padding: 24px; max-width: 1200px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    .page-header h2 { font-size: 22px; color: var(--primary-dark); }
+    .page-header p { font-size: 13px; color: var(--muted); }
+
+    /* Cards & Grid */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 24px; font-weight: 700; margin: 6px 0; color: var(--text); }
+    .stat-sub { font-size: 12px; color: var(--success); }
+
+    /* Buttons & Badges */
+    .btn {
+      padding: 8px 14px; border-radius: 6px; border: none; font-size: 13px;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f5f2f0; }
+    .btn-danger { background: #fee4e2; color: var(--danger); }
+
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+    .badge-success { background: #dcfce7; color: var(--success); }
+    .badge-warning { background: #fef3c7; color: var(--warning); }
+    .badge-danger { background: #fee4e2; color: var(--danger); }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #faf7f5; color: var(--muted); font-weight: 600; }
+
+    /* Progress Bar */
+    .progress-wrap { background: #ece6e2; height: 8px; border-radius: 6px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { background: var(--primary); height: 100%; }
+
+    /* Modal / Popup */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      display: none; place-items: center; z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff; border-radius: 12px; max-width: 460px; width: 100%;
+      padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .modal h3 { margin-bottom: 8px; color: var(--primary-dark); }
+    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    /* Guest Invite Preview Card */
+    .invite-card {
+      max-width: 440px; margin: 0 auto; text-align: center; border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf3f5 100%); padding: 28px; border-radius: 14px;
+    }
+    .invite-card h3 { font-family: Georgia, serif; font-size: 24px; color: var(--primary); margin: 8px 0; }
+    .alert-box {
+      background: #fef3c7; border-left: 4px solid var(--warning); padding: 12px 16px;
+      border-radius: 6px; margin-bottom: 18px; font-size: 13px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .layout { flex-direction: column; }
+      aside { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Prototype Indicator -->
+  <div class="proto-banner">
+    <div><span class="proto-badge">NON-OPERATIONAL PROTOTYPE</span> &nbsp;CSE307: System Analysis & Design — Wedding Planner & Organizer System</div>
+    <div>Static UI/UX Mockup (No Live Backend)</div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">W</div>
+      <div>
+        <h1>WedPlan BD</h1>
+        <p>Wedding ID: #WED-2026-07 | Dhaka, Bangladesh</p>
+      </div>
+    </div>
+
+    <div class="role-switcher">
+      <label for="roleSelect">Active View (Actor):</label>
+      <select id="roleSelect" onchange="switchRole(this.value)">
+        <option value="client">Client (Couple / Family)</option>
+        <option value="planner">Wedding Planner</option>
+        <option value="vendor">Service Vendor</option>
+        <option value="guest">Invited Guest</option>
+        <option value="admin">System Administrator</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Navigation Sidebar -->
+    <aside id="sidebarNav">
+      <button class="nav-btn active" onclick="showSection('dashboard', this)">Overview Dashboard <span class="nav-tag">2.0/3.0</span></button>
+      <button class="nav-btn" onclick="showSection('vendors', this)">Vendors & Booking <span class="nav-tag">2.0</span></button>
+      <button class="nav-btn" onclick="showSection('events', this)">Events & Tasks <span class="nav-tag">3.0</span></button>
+      <button class="nav-btn" onclick="showSection('budget', this)">Budget & Payments <span class="nav-tag">4.0</span></button>
+      <button class="nav-btn" onclick="showSection('guests', this)">Guests & RSVP <span class="nav-tag">7.0</span></button>
+      <button class="nav-btn" onclick="showSection('contingency', this)">Contingency & Feedback <span class="nav-tag">5.0/6.0</span></button>
+      <button class="nav-btn" onclick="showSection('auth', this)">Registration & Admin <span class="nav-tag">1.0</span></button>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main>
+
+      <!-- 1. OVERVIEW DASHBOARD -->
+      <section id="dashboard" class="section active">
+        <div class="page-header">
+          <div>
+            <h2>Wedding Planning Dashboard</h2>
+            <p id="roleSubtitle">Viewing as <strong>Client</strong> — Centralized overview of schedule, budget, bookings & tasks.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('newEventModal')">+ Create Wedding Plan</button>
+        </div>
+
+        <div class="alert-box">
+          <span><strong>Deadline Reminder (Case 2.7):</strong> Final catering guest headcount due in <strong>4 days</strong>.</span>
+          <button class="btn btn-outline" onclick="showSection('guests', document.querySelectorAll('.nav-btn')[4])">Review RSVPs</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="stat-label">Wedding Date (weddingId: 101)</div>
+            <div class="stat-value">18 Dec 2026</div>
+            <div class="stat-sub">Status: Confirmed Plan</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Budget Utilized</div>
+            <div class="stat-value">BDT 7,45,000</div>
+            <div class="stat-sub">Out of BDT 12,00,000 Limit</div>
+            <div class="progress-wrap"><div class="progress-fill" style="width: 62%;"></div></div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Confirmed Guests</div>
+            <div class="stat-value">320 / 400</div>
+            <div class="stat-sub">80% RSVP Accepted</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Task Completion</div>
+            <div class="stat-value">68%</div>
+            <div class="stat-sub">17 of 25 Tasks Completed</div>
+            <div class="progress-wrap"><div class="progress-fill" style="width: 68%;"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Multi-Day Event Schedule Summary</h3>
+          <table>
+            <thead>
+              <tr><th>Event Name</th><th>Date & Time</th><th>Venue</th><th>Assigned Planner</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mehendi & Sangeet</td><td>16 Dec 2026 • 6:00 PM</td><td>Gulshan Club Lawn</td><td>Sadman Mahmood</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+              <tr><td>Gaye Holud</td><td>17 Dec 2026 • 7:00 PM</td><td>Bashundhara Convention Hall 2</td><td>Sadman Mahmood</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+              <tr><td>Wedding & Reception</td><td>18 Dec 2026 • 7:30 PM</td><td>Radisson Blu Grand Ballroom</td><td>Sadman Mahmood</td><td><span class="badge badge-warning">Setup Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. VENDORS & BOOKING (SUBSYSTEM 2.0) -->
+      <section id="vendors" class="section">
+        <div class="page-header">
+          <div>
+            <h2>Vendor Directory & Conflict-Free Booking</h2>
+            <p>Use Cases 2.2 & 2.6 — Search approved vendors and check date availability.</p>
+          </div>
+          <button class="btn btn-danger" onclick="openModal('conflictModal')">Simulate Double-Booking Conflict</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between;">
+              <h3>Royal Heritage Catering</h3>
+              <span class="badge badge-success">★ 4.9 (Approved)</span>
+            </div>
+            <p style="font-size:13px; color:var(--muted); margin:8px 0;">Category: Catering • Traditional Kacchi & Buffet Packages</p>
+            <p style="font-size:14px; font-weight:600; margin-bottom:12px;">Package Rate: BDT 1,100 / guest</p>
+            <button class="btn btn-primary" onclick="openModal('bookVendorModal')">Request Booking (18 Dec)</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between;">
+              <h3>DreamLens Cinematography</h3>
+              <span class="badge badge-success">★ 4.8 (Approved)</span>
+            </div>
+            <p style="font-size:13px; color:var(--muted); margin:8px 0;">Category: Photography • 3-Day Full Coverage + Drone</p>
+            <p style="font-size:14px; font-weight:600; margin-bottom:12px;">Package Rate: BDT 1,45,000</p>
+            <button class="btn btn-primary" onclick="openModal('bookVendorModal')">Request Booking (16–18 Dec)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Active Vendor Bookings (Entity: Booking)</h3>
+          <table>
+            <thead>
+              <tr><th>Booking ID</th><th>Vendor</th><th>Service</th><th>Event Date</th><th>Agreed Price</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>#BK-501</td><td>Radisson Blu Dhaka</td><td>Grand Ballroom Venue</td><td>18 Dec 2026</td><td>BDT 3,50,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+              <tr><td>#BK-502</td><td>Floral Artistry BD</td><td>Holud & Stage Décor</td><td>17 Dec 2026</td><td>BDT 1,20,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+              <tr><td>#BK-503</td><td>Royal Heritage Catering</td><td>400 Guests Reception</td><td>18 Dec 2026</td><td>BDT 4,40,000</td><td><span class="badge badge-warning">Pending Advance</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. EVENTS & TASKS (SUBSYSTEM 3.0) -->
+      <section id="events" class="section">
+        <div class="page-header">
+          <div>
+            <h2>Event & Task Management</h2>
+            <p>Use Cases 3.1, 3.2 & 3.3 — Track milestone progress and handle schedule modifications.</p>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('modifyEventModal')">Request Schedule Modification</button>
+        </div>
+
+        <div class="card">
+          <h3>Wedding Preparation Checklist (Entity: Task)</h3>
+          <table>
+            <thead>
+              <tr><th>Task ID</th><th>Task Description</th><th>Assigned To</th><th>Due Date</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>#TSK-01</td><td>Finalize Venue Floor Plan & Seating</td><td>Wedding Planner</td><td>05 Dec 2026</td><td><span class="badge badge-success">Completed</span></td><td>—</td></tr>
+              <tr><td>#TSK-02</td><td>Confirm Menu Tasting with Caterer</td><td>Client (Couple)</td><td>08 Dec 2026</td><td><span class="badge badge-warning">In Progress</span></td><td><button class="btn btn-outline" onclick="alert('Prototype Action: Task #TSK-02 marked as Completed!')">Mark Done</button></td></tr>
+              <tr><td>#TSK-03</td><td>Send Digital Invitations to VIP List</td><td>Client / Planner</td><td>10 Dec 2026</td><td><span class="badge badge-danger">Due Soon</span></td><td><button class="btn btn-outline" onclick="alert('Prototype Action: Task #TSK-03 marked as Completed!')">Mark Done</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. BUDGET & PAYMENTS (SUBSYSTEM 4.0) -->
+      <section id="budget" class="section">
+        <div class="page-header">
+          <div>
+            <h2>Budget & Payment Management</h2>
+            <p>Use Cases 4.1, 4.2 & 4.3 — Automated expense tracking & payment gateway verification.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('paymentModal')">Make Vendor Payment</button>
+        </div>
+
+        <div class="card">
+          <h3>Category-Wise Budget Ledger (Entity: Budget & Payment)</h3>
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Allocated Budget</th><th>Paid Amount</th><th>Remaining Due</th><th>Payment Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Venue & Hall Rental</td><td>BDT 4,00,000</td><td>BDT 3,50,000</td><td>BDT 50,000</td><td><span class="badge badge-success">87% Paid</span></td></tr>
+              <tr><td>Catering & Beverages</td><td>BDT 4,50,000</td><td>BDT 2,00,000</td><td>BDT 2,50,000</td><td><span class="badge badge-warning">Advance Paid</span></td></tr>
+              <tr><td>Photography & Cinematography</td><td>BDT 1,50,000</td><td>BDT 75,000</td><td>BDT 75,000</td><td><span class="badge badge-warning">50% Paid</span></td></tr>
+              <tr><td>Stage Décor & Lighting</td><td>BDT 2,00,000</td><td>BDT 1,20,000</td><td>BDT 80,000</td><td><span class="badge badge-warning">60% Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. GUESTS & RSVP (SUBSYSTEM 7.0) -->
+      <section id="guests" class="section">
+        <div class="page-header">
+          <div>
+            <h2>Guest List & Digital RSVP Management</h2>
+            <p>Use Cases 7.1, 7.2 & 7.3 — Manage guest invitations and live attendance responses.</p>
+          </div>
+          <button class="btn btn-primary" onclick="alert('Prototype Action: Digital invitations dispatched via Email/SMS Notification Service!')">Send All Pending Invites</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Guest Directory (Entity: Guest & Invitation)</h3>
+            <table>
+              <thead>
+                <tr><th>Guest ID</th><th>Name</th><th>Side</th><th>Invite Status</th><th>RSVP</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#GST-01</td><td>Ankur Chakma</td><td>Groom</td><td>Sent</td><td><span class="badge badge-success">Accepted</span></td></tr>
+                <tr><td>#GST-02</td><td>Rimel Barua</td><td>Groom</td><td>Sent</td><td><span class="badge badge-success">Accepted</span></td></tr>
+                <tr><td>#GST-03</td><td>Ishfar Hasan</td><td>Bride</td><td>Sent</td><td><span class="badge badge-warning">Pending</span></td></tr>
+                <tr><td>#GST-04</td><td>Jawad Hussein</td><td>Bride</td><td>Sent</td><td><span class="badge badge-danger">Declined</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Guest View Digital Card -->
+          <div class="card">
+            <p style="font-size:11px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; text-align:center;">Guest Actor View — Digital Invitation Preview</p>
+            <div class="invite-card">
+              <p style="font-size:12px; letter-spacing:1px; color:var(--muted);">YOU ARE CORDIALLY INVITED TO THE WEDDING OF</p>
+              <h3>Arafat & Nusrat</h3>
+              <p style="font-size:13px; margin:10px 0;"><strong>Friday, 18 December 2026 • 7:30 PM</strong><br/>Radisson Blu Water Garden, Dhaka</p>
+              <p id="rsvpStatusText" style="font-size:13px; font-weight:600; color:var(--primary); margin:12px 0;">Current RSVP Status: Pending Response</p>
+              <div style="display:flex; justify-content:center; gap:10px;">
+                <button class="btn btn-primary" onclick="document.getElementById('rsvpStatusText').innerText='Current RSVP Status: ACCEPTED (Seat Reserved)'">Accept Invitation</button>
+                <button class="btn btn-outline" onclick="document.getElementById('rsvpStatusText').innerText='Current RSVP Status: DECLINED'">Decline</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONTINGENCY & FEEDBACK (SUBSYSTEMS 5.0 & 6.0) -->
+      <section id="contingency" class="section">
+        <div class="page-header">
+          <div>
+            <h2>Emergency Contingency & Vendor Feedback</h2>
+            <p>Use Cases 5.1–5.3 & 6.1–6.3 — Disruption response plan & post-event vendor ratings.</p>
+          </div>
+          <button class="btn btn-danger" onclick="openModal('contingencyModal')">Trigger Contingency Response (6.1)</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Active Contingency & Incident Log (Entity: Incident)</h3>
+            <p style="font-size:13px; color:var(--muted); margin:8px 0;">Monitors vendor cancellations, weather disruptions, or venue delays.</p>
+            <table>
+              <thead>
+                <tr><th>Incident ID</th><th>Issue</th><th>Backup Action</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>#INC-09</td><td>Backup Generator Check</td><td>Secondary generator booked at venue</td><td><span class="badge badge-success">Resolved</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Submit Vendor Feedback & Rating (Case 5.1)</h3>
+            <div class="form-group" style="margin-top:10px;">
+              <label>Select Completed Booking</label>
+              <select><option>#BK-501 — Radisson Blu Dhaka</option><option>#BK-502 — Floral Artistry BD</option></select>
+            </div>
+            <div class="form-group">
+              <label>Rating (1 to 5 Stars)</label>
+              <select><option>5 - Excellent</option><option>4 - Very Good</option><option>3 - Average</option></select>
+            </div>
+            <div class="form-group">
+              <label>Review Comment</label>
+              <input type="text" placeholder="Enter service feedback..." value="Punctual setup and great coordination!" />
+            </div>
+            <button class="btn btn-primary" onclick="alert('Prototype Action: Feedback saved & vendor mean rating updated (Case 5.2)!')">Submit Rating</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. REGISTRATION & ADMIN APPROVAL (SUBSYSTEM 1.0) -->
+      <section id="auth" class="section">
+        <div class="page-header">
+          <div>
+            <h2>User Registration & Admin Vendor Verification</h2>
+            <p>Use Cases 1.1–1.4 — Account onboarding and Admin vendor credential approval.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>New Account Registration (Case 1.1)</h3>
+            <div class="form-group" style="margin-top:10px;">
+              <label>Full Name / Business Name</label>
+              <input type="text" value="Ushain Marma Ishan" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" value="ishan.cse307@iub.edu.bd" />
+            </div>
+            <div class="form-group">
+              <label>Select Role</label>
+              <select><option>Client</option><option>Wedding Planner</option><option>Service Vendor</option></select>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Prototype Action: Verification code sent to email (Case 1.2)!')">Register Account</button>
+          </div>
+
+          <div class="card">
+            <h3>Admin Vendor Verification Queue (Case 1.3)</h3>
+            <table>
+              <thead>
+                <tr><th>Vendor</th><th>Category</th><th>Trade License</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Elegance Bridal Studio</td>
+                  <td>Makeup & Styling</td>
+                  <td>Verified PDF</td>
+                  <td><button class="btn btn-primary" onclick="alert('Vendor Approved & Profile Activated (Case 1.4)!')">Approve</button></td>
+                </tr>
+                <tr>
+                  <td>Dhaka Royal Band</td>
+                  <td>Music & Sound</td>
+                  <td>Pending Review</td>
+                  <td><button class="btn btn-outline" onclick="alert('Requested missing business document.')">Hold</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODALS FOR SEQUENCE DIAGRAM ALTERNATIVE FLOWS -->
+  <div id="bookVendorModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Confirm Vendor Booking (Case 2.6)</h3>
+      <p>System verified calendar availability for <strong>18 Dec 2026</strong>. Slot is temporarily locked pending confirmation.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModals(); alert('Booking Confirmed (#BK-504)! Notification sent to Client & Vendor.')">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="conflictModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="color:var(--danger);">Double-Booking Conflict Detected!</h3>
+      <p><strong>Alternative Course (Case 2.6):</strong> This vendor is already booked on <strong>18 Dec 2026</strong>. Please select an alternate date or choose another available vendor.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModals()">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="paymentModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Online Vendor Payment (Case 4.2)</h3>
+      <p>Invoice #INV-882 • Remaining Balance: <strong>BDT 50,000</strong></p>
+      <div class="form-group">
+        <label>Payment Gateway Method</label>
+        <select><option>bKash Merchant Payment</option><option>SSLCOMMERZ (Visa / Mastercard)</option><option>Nagad</option></select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModals(); alert('Gateway Verified! Transaction #TXN-99410 logged & receipt generated (Case 4.3).')">Verify & Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modifyEventModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Modify Event Schedule (Case 3.2)</h3>
+      <p>System checks vendor availability before saving schedule updates.</p>
+      <div class="form-group">
+        <label>Select Event</label>
+        <select><option>Gaye Holud (17 Dec 2026)</option><option>Wedding Reception (18 Dec 2026)</option></select>
+      </div>
+      <div class="form-group">
+        <label>New Start Time</label>
+        <input type="text" value="8:00 PM" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModals(); alert('Schedule Updated! All assigned vendors and planners notified.')">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="contingencyModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="color:var(--danger);">Initiate Contingency Response (Case 6.1)</h3>
+      <p>Report a sudden vendor cancellation or venue disruption to activate backup vendors and alert contacts.</p>
+      <div class="form-group">
+        <label>Disruption Type</label>
+        <select><option>Vendor Last-Minute Cancellation</option><option>Severe Weather / Outdoor Venue Shift</option></select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModals()">Close</button>
+        <button class="btn btn-primary" onclick="closeModals(); alert('Contingency Case #INC-10 Opened! Backup vendor shortlist generated & contacts alerted (Case 6.2).')">Activate Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="newEventModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Collect Wedding Requirements (Case 2.1)</h3>
+      <div class="form-group"><label>Event Title</label><input type="text" value="Reception Ceremony" /></div>
+      <div class="form-group"><label>Estimated Guest Count</label><input type="number" value="400" /></div>
+      <div class="form-group"><label>Total Budget Limit (BDT)</label><input type="number" value="1200000" /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModals(); alert('Draft Wedding Plan Created!')">Create Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSection(sectionId, btnEl) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      if (btnEl) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+    }
+
+    function switchRole(role) {
+      const labels = {
+        client: 'Viewing as <strong>Client</strong> — Manage wedding budget, vendor bookings, tasks & guest list.',
+        planner: 'Viewing as <strong>Wedding Planner</strong> — Coordinate timelines, tasks, vendors & contingency plans.',
+        vendor: 'Viewing as <strong>Service Vendor</strong> — Manage service packages, booking requests & payments.',
+        guest: 'Viewing as <strong>Invited Guest</strong> — View digital invitation card & submit RSVP.',
+        admin: 'Viewing as <strong>System Administrator</strong> — Approve vendor credentials & monitor incidents.'
+      };
+      document.getElementById('roleSubtitle').innerHTML = labels[role];
+      if (role === 'guest') showSection('guests', document.querySelectorAll('.nav-btn')[4]);
+      else if (role === 'admin') showSection('auth', document.querySelectorAll('.nav-btn')[6]);
+      else if (role === 'vendor') showSection('vendors', document.querySelectorAll('.nav-btn')[1]);
+      else showSection('dashboard', document.querySelectorAll('.nav-btn')[0]);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
+  </script>
+</body>
+</html>
