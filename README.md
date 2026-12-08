@@ -10,7 +10,7 @@
 ## Team Members
 
 | Name | Student ID |
-| :--- | :--- | :--- |
+| :--- | :--- |
 | **Jerin Meharuba** | `2312069` |
 | **Abu Salah Md Touhidur Rahman** | `2311133` |
 | **Mahjabin Maisha** | `2221906` |
