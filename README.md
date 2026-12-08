@@ -5,8 +5,6 @@
 **Department:** Department of Computer Science & Engineering  
 **Faculty Instructor:** Md. Fahad Hossain  
 
----
-
 ## Team Members
 
 | Name | Student ID |
@@ -14,22 +12,22 @@
 | **Jerin Meharuba** | `2312069` |
 | **Abu Salah Md Touhidur Rahman** | `2311133` |
 | **Mahjabin Maisha** | `2221906` |
-| **Ushain Marma Ishan** | `2322575` | 
+| **Ushain Marma Ishan** | `2322575` |
 
 ---
 
 ## Project Overview
 
-**WedPlan BD** is a centralized, closed-loop web application designed to streamline wedding planning, vendor coordination, budget tracking, digital guest RSVPs, and real-time contingency management in Bangladesh. Built from the ground up following formal System Analysis and Design (SAD) principles, the system eliminates fragmented communication across spreadsheets, phone calls, and manual ledgers.
+**WedPlan BD** is a centralized, closed-loop full-stack web application designed to streamline wedding planning, vendor coordination, budget tracking, digital guest RSVPs, and real-time contingency management in Bangladesh. Built directly from our CSE307 System Analysis and Design (SAD) models, the system replaces fragmented spreadsheets and manual ledgers with an integrated, role-based platform.
 
 ### Core Subsystems (Aligned with CSE307 Models)
-1. **Subsystem 1.0 — User Registration & Authentication:** Role-based onboarding (`Client`, `Wedding Planner`, `Service Vendor`, `Invited Guest`, `System Administrator`) and administrative vendor credential verification.
+1. **Subsystem 1.0 — User Registration, Authentication & RBAC:** Authenticated Sign In / Sign Up portal (`Client`, `Wedding Planner`, `Service Vendor`, `Invited Guest`, `System Administrator`), strict role-based UI/feature access, and administrative vendor credential verification.
 2. **Subsystem 2.0 — Wedding & Vendor Booking Management:** Multi-day ceremony scheduling, vendor discovery, cost estimation, planner assignment, and conflict-free booking enforcement (`UNIQUE(vendor_name, event_date)`).
 3. **Subsystem 3.0 — Event & Task Management:** Milestone preparation checklists, schedule modification alerts, and post-event logging.
 4. **Subsystem 4.0 — Budget & Payment Management:** Category-wise budget allocation, real-time utilization roll-ups, and verified payment receipts (`bKash`, `SSLCOMMERZ`, `Nagad`).
 5. **Subsystem 5.0 — Vendor Feedback & Rating:** Post-event vendor reviews and dynamic average rating recalculation.
 6. **Subsystem 6.0 — Emergency Contingency Management:** Rapid incident logging and backup vendor activation during unforeseen disruptions.
-7. **Subsystem 7.0 — Guest & Digital RSVP Management:** Guest directory management, batch invitation dispatch, and live RSVP status tracking.
+7. **Subsystem 7.0 — Guest & Digital RSVP Management:** Guest directory management, batch invitation dispatch, and live personal RSVP tracking.
 
 ---
 
@@ -38,9 +36,9 @@
 ```text
 WeddingPlanner/
 ├── Public/
-│   └── index.html          # Responsive single-page frontend with role-based UI & Local Cache fallback
+│   └── index.html          # Responsive single-page frontend with strict RBAC & Local Cache fallback
 ├── connection.js           # FreeDB MySQL connection pool (mysql2/promise)
-├── crud.js                 # Parameterized SQL queries & conflict-prevention logic
+├── crud.js                 # Parameterized SQL queries, login verification & conflict-prevention logic
 ├── server.js               # Express REST API server & /api/health endpoint
 ├── package.json            # Node.js dependencies and start script
 ├── .env                    # Environment configuration (excluded from version control)
@@ -55,6 +53,7 @@ WeddingPlanner/
 * **Frontend:** HTML5, CSS3 (Responsive Grid/Flexbox), Vanilla JavaScript (`Fetch API` + `localStorage` resilience cache)
 * **Backend:** Node.js, Express.js, CORS, Dotenv
 * **Database:** MySQL hosted on FreeDB (`sql.freedb.tech`) using `mysql2/promise`
+* **Deployment:** Render Web Service (`npm install` / `npm start`)
 
 ---
 
@@ -84,21 +83,21 @@ DB_NAME=your_freedb_database
 
 ### 4. Start the Server
 ```bash
-node server.js
+npm start
 ```
 Open `http://localhost:3000` in your browser.
 
 ---
 
-## Demo Accounts (Password for all: `123456`)
+## Demo Accounts & Role-Based Access (Password for all: `123456`)
 
-| Actor Role | Demo Email | Access Scope |
+| Actor Role | Demo Email | Permitted Features & Scope |
 | :--- | :--- | :--- |
-| **Client** | `client@wedplan.bd` | Full wedding dashboard, vendor booking, budget/payments, tasks & guest list |
-| **Wedding Planner** | `planner@wedplan.bd` | Multi-day ceremony coordination, task tracking, vendor scheduling & contingency |
-| **Service Vendor** | `vendor@wedplan.bd` | Booking management, event schedules, payment tracking & incident alerts |
-| **Invited Guest** | `guest@wedplan.bd` | Personal digital wedding invitation card and live RSVP submission |
-| **System Administrator** | `admin@wedplan.bd` | Vendor verification queue, system overview & incident monitoring |
+| **Client** | `client@wedplan.bd` | Full wedding dashboard, create/update wedding plans, assign planner, book vendors, make payments, manage guests & submit ratings |
+| **Wedding Planner** | `planner@wedplan.bd` | Coordinate multi-day schedules, manage tasks, book vendors, view budget progress, manage guest list & trigger contingency plans |
+| **Service Vendor** | `vendor@wedplan.bd` | View assigned service bookings, event schedules, verified payment receipts & incident alerts (read-only marketplace) |
+| **Invited Guest** | `guest@wedplan.bd` | Personal digital wedding invitation card and live Accept/Decline RSVP submission only |
+| **System Administrator** | `admin@wedplan.bd` | Approve/verify pending service vendors, monitor system-wide KPIs & oversee contingency incidents |
 
 ---
 
