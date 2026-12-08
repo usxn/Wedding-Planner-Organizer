@@ -11,11 +11,10 @@
 
 | Name | Student ID | Role / Contribution |
 | :--- | :--- | :--- |
-| **Ushain Marma Ishan** | `2322575` | System Architecture, Full-Stack Integration & Modeling |
-| **Ankur Chakma** | `2322346` | Requirements Analysis, Feasibility Study & DFD Design |
-| **Rimel Barua** | `2322651` | Use Case Modeling, Database Design & Sequence Diagrams |
-| **Ishfar Hasan** | `2220149` | Stakeholder Analysis, Costing/WBS & UI/UX Validation |
-| **Jawad Hussein** | `2322679` | Process Modeling, Testing & Contingency Workflow Design |
+| **Jerin Meharuba** | `2312069` |
+| **Abu Salah Md Touhidur Rahman** | `2311133` |
+| **Mahjabin Maisha** | `2221906` |
+| **Ushain Marma Ishan** | `2322575` | 
 
 ---
 
