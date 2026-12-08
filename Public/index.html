@@ -41,7 +41,6 @@
       display: flex;
       flex-direction: column;
       line-height: 1.45;
-      transition: background 0.25s ease;
     }
 
     /* Top System Banner */
@@ -62,7 +61,6 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 4px;
-      transition: background 0.25s ease;
     }
     .db-status {
       font-size: 11px;
@@ -148,25 +146,24 @@
       gap: 8px;
     }
     .demo-btn {
-      background: #faf7f6;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--demo-color, var(--primary));
-      color: var(--text);
+      background: var(--primary-soft);
+      border: 1px solid #e6cbd2;
+      color: var(--primary-dark);
       padding: 9px 10px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: background 0.15s ease;
     }
-    .demo-btn:hover { background: #f2ece9; transform: translateY(-1px); }
+    .demo-btn:hover { background: #efdce1; }
     .demo-btn span { display: block; font-size: 10.5px; font-weight: 400; color: var(--muted); }
 
     /* Sticky App Header */
     header {
       background: var(--card);
-      border-bottom: 2px solid var(--primary);
+      border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
       justify-content: space-between;
@@ -176,15 +173,14 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      transition: border-color 0.25s ease;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
       width: 38px; height: 38px; flex-shrink: 0; border-radius: 9px;
       background: var(--primary); color: #fff; display: grid; place-items: center;
-      font-weight: 700; font-size: 18px; transition: background 0.25s ease;
+      font-weight: 700; font-size: 18px;
     }
-    .brand h1 { font-size: clamp(16px, 4vw, 19px); color: var(--primary); white-space: nowrap; transition: color 0.25s ease; }
+    .brand h1 { font-size: clamp(16px, 4vw, 19px); color: var(--primary); white-space: nowrap; }
     .brand p { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .user-bar {
@@ -196,21 +192,10 @@
     .user-pill {
       background: var(--primary-soft);
       color: var(--primary-dark);
-      border: 1px solid var(--primary);
       padding: 6px 12px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.25s ease;
-    }
-    .role-swatch {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--primary);
     }
 
     /* Responsive Layout */
@@ -225,7 +210,7 @@
       text-align: left; background: transparent; border: none; min-height: 42px;
       padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
       color: var(--text); cursor: pointer; display: flex; justify-content: space-between;
-      align-items: center; gap: 8px; transition: background 0.15s ease, color 0.15s ease;
+      align-items: center; gap: 8px; transition: background 0.15s ease;
     }
     .nav-btn:hover { background: var(--primary-soft); color: var(--primary); }
     .nav-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
@@ -247,7 +232,7 @@
       display: flex; justify-content: space-between; align-items: flex-start;
       margin-bottom: 18px; flex-wrap: wrap; gap: 12px;
     }
-    .page-header h2 { font-size: clamp(18px, 4.5vw, 23px); color: var(--primary-dark); transition: color 0.25s ease; }
+    .page-header h2 { font-size: clamp(18px, 4.5vw, 23px); color: var(--primary-dark); }
     .page-header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -274,13 +259,12 @@
       min-height: 40px; padding: 8px 14px; border-radius: 7px; border: none;
       font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex;
       align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
-      transition: background 0.2s ease, opacity 0.15s ease;
     }
     .btn:active { opacity: 0.85; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .btn-outline:hover { background: #f5f2f0; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
     .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; }
     .btn-full { width: 100%; }
@@ -297,11 +281,11 @@
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
     table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
-    th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; transition: background 0.25s ease, color 0.25s ease; }
+    th { background: #faf7f5; color: var(--muted); font-weight: 600; }
 
     /* Progress Bar */
     .progress-wrap { background: #ece6e2; height: 8px; border-radius: 6px; overflow: hidden; margin-top: 8px; }
-    .progress-fill { background: var(--primary); height: 100%; transition: width 0.3s ease, background 0.25s ease; }
+    .progress-fill { background: var(--primary); height: 100%; transition: width 0.3s ease; }
 
     /* Forms */
     .form-group { margin-bottom: 12px; }
@@ -336,7 +320,7 @@
     /* Guest Invitation Card */
     .invite-card {
       max-width: 440px; margin: 0 auto; text-align: center; border: 2px solid var(--accent);
-      background: linear-gradient(180deg, #ffffff 0%, var(--primary-soft) 100%);
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf3f5 100%);
       padding: clamp(18px, 4vw, 28px); border-radius: 14px;
     }
     .invite-card h3 { font-family: Georgia, serif; font-size: clamp(20px, 5vw, 25px); color: var(--primary); margin: 8px 0; }
@@ -351,7 +335,6 @@
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: #1e1e24; color: #fff;
-      border-left: 4px solid var(--accent);
       padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 500;
       box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 200;
       opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.25s ease;
@@ -445,24 +428,24 @@
         <button class="btn btn-primary btn-full" onclick="handleRegister()">Register & Sign In (Case 1.1)</button>
       </div>
 
-      <!-- One-Click Demo Accounts with Role Color Indicators -->
+      <!-- One-Click Demo Accounts (4 Active Roles — No Guest Visitor) -->
       <div class="demo-divider">One-Click Demo Accounts</div>
       <div class="demo-grid">
-        <button class="demo-btn" style="--demo-color:#8b263e;" onclick="demoLogin('Client')">
+        <button class="demo-btn" onclick="demoLogin('Client')">
           Client Demo
-          <span>Crimson Theme • client@wedplan.bd</span>
+          <span>client@wedplan.bd</span>
         </button>
-        <button class="demo-btn" style="--demo-color:#1e3a8a;" onclick="demoLogin('Planner')">
+        <button class="demo-btn" onclick="demoLogin('Planner')">
           Planner Demo
-          <span>Indigo Theme • planner@wedplan.bd</span>
+          <span>planner@wedplan.bd</span>
         </button>
-        <button class="demo-btn" style="--demo-color:#0f766e;" onclick="demoLogin('Vendor')">
+        <button class="demo-btn" onclick="demoLogin('Vendor')">
           Vendor Demo
-          <span>Emerald Theme • vendor@wedplan.bd</span>
+          <span>vendor@wedplan.bd</span>
         </button>
-        <button class="demo-btn" style="--demo-color:#334155;" onclick="demoLogin('Admin')">
+        <button class="demo-btn" onclick="demoLogin('Admin')">
           Admin Demo
-          <span>Slate Theme • admin@wedplan.bd</span>
+          <span>admin@wedplan.bd</span>
         </button>
       </div>
     </div>
@@ -482,10 +465,7 @@
       </div>
 
       <div class="user-bar">
-        <div class="user-pill">
-          <span class="role-swatch"></span>
-          <span id="activeUserPill">Client • Arafat & Nusrat</span>
-        </div>
+        <div class="user-pill" id="activeUserPill">Client • Arafat & Nusrat</div>
         <button class="btn btn-outline btn-sm" onclick="signOut()">Sign Out</button>
       </div>
     </header>
@@ -929,57 +909,6 @@
 
   <script>
     // =========================================================================
-    // ROLE ACCENT COLOR THEMES (DISTINCT PALETTE PER USER TYPE)
-    // =========================================================================
-    const ROLE_THEMES = {
-      Client: {
-        primary: '#8b263e',
-        dark: '#68192c',
-        soft: '#f7ecef',
-        accent: '#d49a3a',
-        bg: '#f8f6f4'
-      },
-      Planner: {
-        primary: '#1e3a8a',
-        dark: '#172554',
-        soft: '#eff6ff',
-        accent: '#3b82f6',
-        bg: '#f4f7fb'
-      },
-      Vendor: {
-        primary: '#0f766e',
-        dark: '#115e59',
-        soft: '#f0fdfa',
-        accent: '#14b8a6',
-        bg: '#f4f9f8'
-      },
-      Guest: {
-        primary: '#6d28d9',
-        dark: '#4c1d95',
-        soft: '#f5f3ff',
-        accent: '#a855f7',
-        bg: '#f8f6fb'
-      },
-      Admin: {
-        primary: '#334155',
-        dark: '#0f172a',
-        soft: '#f1f5f9',
-        accent: '#f59e0b',
-        bg: '#f4f6f8'
-      }
-    };
-
-    function applyRoleTheme(role) {
-      const theme = ROLE_THEMES[role] || ROLE_THEMES.Client;
-      const root = document.documentElement;
-      root.style.setProperty('--primary', theme.primary);
-      root.style.setProperty('--primary-dark', theme.dark);
-      root.style.setProperty('--primary-soft', theme.soft);
-      root.style.setProperty('--accent', theme.accent);
-      root.style.setProperty('--bg', theme.bg);
-    }
-
-    // =========================================================================
     // DEMO ACCOUNTS & DEFAULT FALLBACK STATE
     // =========================================================================
     const DEMO_USERS = {
@@ -1085,9 +1014,6 @@
         if (demoMatch) {
           setDbStatus(false);
           enterWorkspace(demoMatch);
-        } else if (email === 'guest@wedplan.bd' && password === '123456') {
-          setDbStatus(false);
-          enterWorkspace({ user_id: 4, name: 'Ishfar Hasan', email: 'guest@wedplan.bd', role: 'Guest' });
         } else {
           showToast('Unable to verify credentials (check DB or use Demo Account).');
         }
@@ -1140,8 +1066,6 @@
       currentUser = user;
       sessionStorage.setItem('wedplan_user', JSON.stringify(user));
 
-      applyRoleTheme(user.role);
-
       document.getElementById('authLanding').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('activeUserPill').innerText = `${user.role} • ${user.name}`;
@@ -1153,7 +1077,6 @@
     function signOut() {
       currentUser = null;
       sessionStorage.removeItem('wedplan_user');
-      applyRoleTheme('Client');
       document.getElementById('loginEmail').value = '';
       document.getElementById('loginPassword').value = '';
       document.getElementById('appShell').classList.add('hidden');
@@ -1162,6 +1085,7 @@
     }
 
     function applyRolePermissions(role) {
+      // 1. Sidebar tab access per role
       const roleAccess = {
         Client: ['dashboard', 'vendors', 'events', 'budget', 'guests', 'contingency'],
         Planner: ['dashboard', 'vendors', 'events', 'budget', 'guests', 'contingency'],
@@ -1176,9 +1100,12 @@
         btn.classList.toggle('hidden', !allowed.includes(sec));
       });
 
+      // 2. Fine-grained feature & button visibility per role
+      // Dashboard plan creation & planner assignment -> Client only
       document.getElementById('dashboardClientActions').classList.toggle('hidden', role !== 'Client');
       document.getElementById('dashboardDeadlineAlert').classList.toggle('hidden', role === 'Admin');
 
+      // Vendors & Booking -> Vendor sees only their active bookings; Admin views directory read-only
       document.getElementById('vendorMarketplaceBlock').classList.toggle('hidden', role === 'Vendor');
       document.getElementById('conflictSimBtn').classList.toggle('hidden', role !== 'Client' && role !== 'Planner');
       document.getElementById('vendorsPageTitle').innerText = role === 'Vendor'
@@ -1188,8 +1115,10 @@
         ? 'View confirmed and pending client bookings assigned to your service.'
         : 'Use Cases 2.2, 2.3 & 2.6 — Search approved vendors, calculate cost, and prevent double bookings.';
 
+      // Events & Tasks -> Only Client & Planner can modify schedules or archive events
       document.getElementById('eventScheduleActions').classList.toggle('hidden', role !== 'Client' && role !== 'Planner');
 
+      // Budget & Payments -> Only Client can initiate payments; Vendor sees only payment receipts
       document.getElementById('makePaymentBtn').classList.toggle('hidden', role !== 'Client');
       document.getElementById('budgetLedgerCard').classList.toggle('hidden', role === 'Vendor');
       document.getElementById('budgetPageTitle').innerText = role === 'Vendor'
@@ -1199,10 +1128,12 @@
         ? 'Verified payouts settled via bKash Merchant and SSLCOMMERZ.'
         : 'Use Cases 4.1, 4.2 & 4.3 — Category cost roll-ups, payment gateway verification, and transaction receipts.';
 
+      // Guests & RSVP -> Guest sees personal RSVP card only; Client/Planner see organizer controls
       const isGuest = role === 'Guest';
       document.getElementById('guestOrganizerActions').classList.toggle('hidden', isGuest);
       document.getElementById('guestDirectoryCard').classList.toggle('hidden', isGuest);
 
+      // Contingency & Feedback -> Only Planner/Admin trigger contingency; only Client submits feedback
       document.getElementById('triggerContingencyBtn').classList.toggle('hidden', role !== 'Planner' && role !== 'Admin');
       document.getElementById('vendorFeedbackCard').classList.toggle('hidden', role !== 'Client');
 
