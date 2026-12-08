@@ -301,6 +301,13 @@
     th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
     th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; transition: background 0.25s ease, color 0.25s ease; }
 
+    .empty-row {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      padding: 20px 12px;
+    }
+
     /* Progress Bar */
     .progress-wrap { background: #ece6e2; height: 8px; border-radius: 6px; overflow: hidden; margin-top: 8px; }
     .progress-fill { background: var(--primary); height: 100%; transition: width 0.3s ease, background 0.25s ease; }
@@ -421,7 +428,7 @@
         <button class="btn btn-primary btn-full" onclick="handleSignIn()">Sign In to Workspace</button>
       </div>
 
-      <!-- Sign Up Form (Only Client, Planner, Vendor — No Guest Role) -->
+      <!-- Sign Up Form (Creates a 100% Clean Zero-History Account) -->
       <div id="signUpForm" class="hidden">
         <div class="form-group">
           <label>Full Name / Business Name</label>
@@ -446,7 +453,7 @@
         <button class="btn btn-primary btn-full" onclick="handleRegister()">Register & Sign In (Case 1.1)</button>
       </div>
 
-      <!-- One-Click Demo Accounts (Client, Planner, Vendor Only — No Admin Demo) -->
+      <!-- One-Click Demo Accounts (Client, Planner, Vendor Only) -->
       <div class="demo-divider">One-Click Demo Accounts</div>
       <div class="demo-grid">
         <button class="demo-btn" style="--demo-color:#8b263e;" onclick="demoLogin('Client')">
@@ -474,14 +481,14 @@
         <div class="brand-logo">W</div>
         <div>
           <h1>WedPlan BD</h1>
-          <p id="headerWeddingMeta">Wedding ID: #WED-101 • Dhaka, BD</p>
+          <p id="headerWeddingMeta">New Workspace • Dhaka, BD</p>
         </div>
       </div>
 
       <div class="user-bar">
         <div class="user-pill">
           <span class="role-swatch"></span>
-          <span id="activeUserPill">Client • Arafat & Nusrat</span>
+          <span id="activeUserPill">Client • User</span>
         </div>
         <button class="btn btn-outline btn-sm" onclick="signOut()">Sign Out</button>
       </div>
@@ -515,33 +522,33 @@
             </div>
           </div>
 
-          <div class="alert-box" id="dashboardDeadlineAlert">
+          <div class="alert-box hidden" id="dashboardDeadlineAlert">
             <span><strong>Deadline Reminder (Case 2.7):</strong> Final catering headcount & advance balance due in <strong>4 days</strong>.</span>
             <button class="btn btn-outline btn-sm" onclick="navigateTo('guests')">Review RSVPs</button>
           </div>
 
           <div class="grid-4">
             <div class="card">
-              <div class="stat-label">Wedding Date (weddingId: 101)</div>
-              <div class="stat-value" id="kpiDate">18 Dec 2026</div>
-              <div class="stat-sub" id="kpiPlanner">Planner: Sadman Mahmood</div>
+              <div class="stat-label">Wedding Date</div>
+              <div class="stat-value" id="kpiDate">Not Scheduled</div>
+              <div class="stat-sub" id="kpiPlanner">Planner: Unassigned</div>
             </div>
             <div class="card">
-              <div class="stat-label">Budget Utilized (budgetId: 1)</div>
-              <div class="stat-value" id="kpiBudgetPaid">BDT 7,45,000</div>
-              <div class="stat-sub" id="kpiBudgetLimit">Out of BDT 12,00,000 Limit</div>
-              <div class="progress-wrap"><div class="progress-fill" id="kpiBudgetBar" style="width: 62%;"></div></div>
+              <div class="stat-label">Budget Utilized</div>
+              <div class="stat-value" id="kpiBudgetPaid">BDT 0</div>
+              <div class="stat-sub" id="kpiBudgetLimit">Out of BDT 0 Limit</div>
+              <div class="progress-wrap"><div class="progress-fill" id="kpiBudgetBar" style="width: 0%;"></div></div>
             </div>
             <div class="card">
-              <div class="stat-label">Confirmed Guests (Guest)</div>
-              <div class="stat-value" id="kpiGuests">2 / 4</div>
+              <div class="stat-label">Confirmed Guests</div>
+              <div class="stat-value" id="kpiGuests">0 / 0</div>
               <div class="stat-sub" id="kpiGuestSub">Live RSVP Tracker</div>
             </div>
             <div class="card">
-              <div class="stat-label">Task Completion (Task)</div>
-              <div class="stat-value" id="kpiTaskPct">33%</div>
-              <div class="stat-sub" id="kpiTaskSub">1 of 3 Milestone Tasks Done</div>
-              <div class="progress-wrap"><div class="progress-fill" id="kpiTaskBar" style="width: 33%;"></div></div>
+              <div class="stat-label">Task Completion</div>
+              <div class="stat-value" id="kpiTaskPct">0%</div>
+              <div class="stat-sub" id="kpiTaskSub">0 of 0 Milestone Tasks Done</div>
+              <div class="progress-wrap"><div class="progress-fill" id="kpiTaskBar" style="width: 0%;"></div></div>
             </div>
           </div>
 
@@ -552,11 +559,7 @@
                 <thead>
                   <tr><th>Ceremony</th><th>Date & Time</th><th>Venue</th><th>Coordinator</th><th>Status</th></tr>
                 </thead>
-                <tbody id="ceremonyTableBody">
-                  <tr><td>Mehendi & Sangeet</td><td>16 Dec 2026 • 6:00 PM</td><td>Gulshan Club Lawn</td><td>Sadman Mahmood</td><td><span class="badge badge-success">Confirmed</span></td></tr>
-                  <tr><td>Gaye Holud</td><td>17 Dec 2026 • 7:00 PM</td><td>Bashundhara Convention Hall 2</td><td>Sadman Mahmood</td><td><span class="badge badge-success">Confirmed</span></td></tr>
-                  <tr><td>Wedding & Reception</td><td>18 Dec 2026 • 7:30 PM</td><td>Radisson Blu Grand Ballroom</td><td>Sadman Mahmood</td><td><span class="badge badge-warning">Setup Pending</span></td></tr>
-                </tbody>
+                <tbody id="ceremonyTableBody"></tbody>
               </table>
             </div>
           </div>
@@ -609,8 +612,9 @@
               <p>Use Cases 3.1, 3.2 & 3.3 — Track milestone completion, handle schedule updates, and log completed events.</p>
             </div>
             <div class="header-actions" id="eventScheduleActions">
+              <button class="btn btn-outline" onclick="openModal('addTaskModal')">+ Add Task (3.1)</button>
               <button class="btn btn-outline" onclick="openModal('modifyEventModal')">Modify Schedule (3.2)</button>
-              <button class="btn btn-primary" onclick="showToast('Event #WED-101 completion checklist verified & archived (Case 3.3)!')">Log Completed Event (3.3)</button>
+              <button class="btn btn-primary" onclick="showToast('Event completion checklist verified & archived (Case 3.3)!')">Log Completed Event (3.3)</button>
             </div>
           </div>
 
@@ -662,7 +666,7 @@
           </div>
         </section>
 
-        <!-- 5. GUESTS & RSVP MANAGEMENT (SUBSYSTEM 7.0 — ORGANIZER VIEW) -->
+        <!-- 5. GUESTS & RSVP MANAGEMENT (SUBSYSTEM 7.0) -->
         <section id="guests" class="section">
           <div class="page-header">
             <div>
@@ -692,13 +696,10 @@
               <p style="font-size:11px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; text-align:center;">Digital Invitation & RSVP Card Preview (Case 7.3)</p>
               <div class="invite-card">
                 <p style="font-size:11px; letter-spacing:1px; color:var(--muted);">YOU ARE CORDIALLY INVITED TO THE WEDDING OF</p>
-                <h3>Arafat & Nusrat</h3>
-                <p style="font-size:13px; margin:10px 0;"><strong>Friday, 18 December 2026 • 7:30 PM</strong><br/>Radisson Blu Water Garden, Dhaka</p>
-                <p id="rsvpStatusText" style="font-size:13px; font-weight:600; color:var(--primary); margin:12px 0;">Guest: Ishfar Hasan (#GST-03) — Status: Pending</p>
-                <div class="invite-actions">
-                  <button class="btn btn-primary" onclick="updateGuestRsvp(3, 'Accepted')">Mark Accepted</button>
-                  <button class="btn btn-outline" onclick="updateGuestRsvp(3, 'Declined')">Mark Declined</button>
-                </div>
+                <h3 id="inviteCoupleTitle">Wedding Celebration</h3>
+                <p id="inviteDateVenueText" style="font-size:13px; margin:10px 0;"><strong>Date & Venue Pending</strong></p>
+                <p id="rsvpStatusText" style="font-size:13px; font-weight:600; color:var(--primary); margin:12px 0;">No guests added yet.</p>
+                <div class="invite-actions" id="inviteRsvpButtons"></div>
               </div>
             </div>
           </div>
@@ -731,11 +732,12 @@
             <div class="card" id="vendorFeedbackCard">
               <h3>Submit Vendor Feedback & Rating (Entity: Feedback)</h3>
               <div class="form-group" style="margin-top:10px;">
-                <label>Select Completed Booking</label>
+                <label>Select Vendor</label>
                 <select id="fbBookingSelect">
-                  <option value="Radisson Blu Dhaka">#BK-501 — Radisson Blu Dhaka</option>
-                  <option value="Floral Artistry BD">#BK-502 — Floral Artistry BD</option>
-                  <option value="Royal Heritage Catering">#BK-503 — Royal Heritage Catering</option>
+                  <option value="Radisson Blu Dhaka">Radisson Blu Dhaka</option>
+                  <option value="Floral Artistry BD">Floral Artistry BD</option>
+                  <option value="Royal Heritage Catering">Royal Heritage Catering</option>
+                  <option value="DreamLens Cinematography">DreamLens Cinematography</option>
                 </select>
               </div>
               <div class="form-group">
@@ -749,7 +751,7 @@
               </div>
               <div class="form-group">
                 <label>Review / Complaint Comment</label>
-                <input type="text" id="fbCommentInput" value="Punctual setup and seamless coordination!" />
+                <input type="text" id="fbCommentInput" placeholder="Write your review..." />
               </div>
               <button class="btn btn-primary" onclick="submitFeedback()">Submit Rating (Case 5.1)</button>
             </div>
@@ -823,7 +825,7 @@
       </div>
       <div class="form-group">
         <label>Amount (BDT)</label>
-        <input type="number" id="payAmountInput" value="50000" />
+        <input type="number" id="payAmountInput" placeholder="e.g., 50000" />
       </div>
       <div class="form-group">
         <label>Payment Gateway Method</label>
@@ -840,21 +842,28 @@
     </div>
   </div>
 
-  <div id="modifyEventModal" class="modal-backdrop" onclick="if(event.target===this)closeModals()">
+  <div id="addTaskModal" class="modal-backdrop" onclick="if(event.target===this)closeModals()">
     <div class="modal">
-      <h3>Modify Event Schedule (Case 3.2)</h3>
-      <p>System checks vendor availability before saving schedule updates.</p>
-      <div class="form-group">
-        <label>Ceremony</label>
-        <select><option>Gaye Holud (17 Dec 2026)</option><option>Wedding Reception (18 Dec 2026)</option></select>
-      </div>
-      <div class="form-group">
-        <label>Updated Time Slot</label>
-        <input type="text" value="8:00 PM" />
-      </div>
+      <h3>Add Preparation Task (Case 3.1)</h3>
+      <div class="form-group"><label>Task Description</label><input type="text" id="newTaskDesc" placeholder="e.g., Book Reception Venue" /></div>
+      <div class="form-group"><label>Assigned To</label><input type="text" id="newTaskAssignee" placeholder="e.g., Client / Planner" /></div>
+      <div class="form-group"><label>Due Date</label><input type="text" id="newTaskDue" placeholder="e.g., 12 Dec 2026" /></div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
-        <button class="btn btn-primary" onclick="closeModals(); showToast('Schedule Updated! All assigned vendors & planners notified.')">Save Changes</button>
+        <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modifyEventModal" class="modal-backdrop" onclick="if(event.target===this)closeModals()">
+    <div class="modal">
+      <h3>Add / Update Ceremony Schedule (Case 3.2)</h3>
+      <div class="form-group"><label>Ceremony Name</label><input type="text" id="ceremonyNameInput" placeholder="e.g., Wedding Reception" /></div>
+      <div class="form-group"><label>Date & Time</label><input type="text" id="ceremonyTimeInput" placeholder="e.g., 18 Dec 2026 • 7:30 PM" /></div>
+      <div class="form-group"><label>Venue</label><input type="text" id="ceremonyVenueInput" placeholder="e.g., Radisson Blu Grand Ballroom" /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="addCeremony()">Save Ceremony</button>
       </div>
     </div>
   </div>
@@ -865,11 +874,11 @@
       <p>Report a sudden vendor cancellation or venue disruption to activate backup vendors and alert contacts.</p>
       <div class="form-group">
         <label>Disruption Description</label>
-        <input type="text" id="incidentIssueInput" value="Outdoor Lighting Vendor Delay" />
+        <input type="text" id="incidentIssueInput" placeholder="Describe disruption..." />
       </div>
       <div class="form-group">
         <label>Backup Action Plan</label>
-        <input type="text" id="incidentActionInput" value="Activated backup generator & lighting vendor" />
+        <input type="text" id="incidentActionInput" placeholder="Describe backup action..." />
       </div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="closeModals()">Close</button>
@@ -881,8 +890,8 @@
   <div id="newEventModal" class="modal-backdrop" onclick="if(event.target===this)closeModals()">
     <div class="modal">
       <h3>Collect Wedding Requirements (Case 2.1)</h3>
-      <div class="form-group"><label>Wedding Date</label><input type="text" id="newWedDate" value="18 Dec 2026" /></div>
-      <div class="form-group"><label>Total Budget Limit (BDT)</label><input type="number" id="newWedBudget" value="1200000" /></div>
+      <div class="form-group"><label>Wedding Date</label><input type="text" id="newWedDate" placeholder="e.g., 18 Dec 2026" /></div>
+      <div class="form-group"><label>Total Budget Limit (BDT)</label><input type="number" id="newWedBudget" placeholder="e.g., 1200000" /></div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
         <button class="btn btn-primary" onclick="updateWeddingPlan()">Save Plan (2.4)</button>
@@ -970,30 +979,41 @@
     }
 
     // =========================================================================
-    // DEMO ACCOUNTS (CLIENT, PLANNER, VENDOR ONLY — ADMIN REQUIRES LOGIN)
+    // DEMO ACCOUNTS (PRE-POPULATED) VS NEW ACCOUNTS (ZERO HISTORY)
     // =========================================================================
     const DEMO_USERS = {
-      Client: { user_id: 1, name: 'Arafat & Nusrat', email: 'client@wedplan.bd', role: 'Client' },
-      Planner: { user_id: 2, name: 'Sadman Mahmood', email: 'planner@wedplan.bd', role: 'Planner' },
-      Vendor: { user_id: 3, name: 'Royal Heritage Catering', email: 'vendor@wedplan.bd', role: 'Vendor' }
+      Client: { user_id: 1, name: 'Arafat & Nusrat', email: 'client@wedplan.bd', role: 'Client', isDemo: true },
+      Planner: { user_id: 2, name: 'Sadman Mahmood', email: 'planner@wedplan.bd', role: 'Planner', isDemo: true },
+      Vendor: { user_id: 3, name: 'Royal Heritage Catering', email: 'vendor@wedplan.bd', role: 'Vendor', isDemo: true }
     };
 
     const ADMIN_FALLBACK = {
       user_id: 5,
       name: 'System Administrator',
       email: 'admin@wedplan.bd',
-      role: 'Admin'
+      role: 'Admin',
+      isDemo: true
     };
 
-    const DEFAULT_STATE = {
+    const VENDOR_CATALOG = [
+      { vendor_id: 1, name: 'Royal Heritage Catering', category: 'Catering', rating: 4.9, description: 'Traditional Kacchi & Buffet Packages', rate_label: 'BDT 1,100 / guest', price: 440000, status: 'Approved' },
+      { vendor_id: 2, name: 'DreamLens Cinematography', category: 'Photography', rating: 4.8, description: '3-Day Full Coverage + Drone', rate_label: 'BDT 1,45,000', price: 145000, status: 'Approved' },
+      { vendor_id: 3, name: 'Radisson Blu Dhaka', category: 'Venue', rating: 4.9, description: 'Grand Ballroom & Utshab Hall', rate_label: 'BDT 3,50,000', price: 350000, status: 'Approved' },
+      { vendor_id: 4, name: 'Floral Artistry BD', category: 'Décor', rating: 4.7, description: 'Custom Holud & Reception Stage Décor', rate_label: 'BDT 1,20,000', price: 120000, status: 'Approved' },
+      { vendor_id: 5, name: 'Elegance Bridal Studio', category: 'Makeup & Styling', rating: 4.6, description: 'Bridal Makeover & Mehendi', rate_label: 'BDT 65,000', price: 65000, status: 'Pending' }
+    ];
+
+    // Pre-populated state ONLY for Demo / Admin accounts
+    const DEMO_STATE = {
+      weddingDate: '18 Dec 2026',
+      assignedPlanner: 'Sadman Mahmood',
       budgetLimit: 1200000,
-      vendors: [
-        { vendor_id: 1, name: 'Royal Heritage Catering', category: 'Catering', rating: 4.9, description: 'Traditional Kacchi & Buffet Packages', rate_label: 'BDT 1,100 / guest', price: 440000, status: 'Approved' },
-        { vendor_id: 2, name: 'DreamLens Cinematography', category: 'Photography', rating: 4.8, description: '3-Day Full Coverage + Drone', rate_label: 'BDT 1,45,000', price: 145000, status: 'Approved' },
-        { vendor_id: 3, name: 'Radisson Blu Dhaka', category: 'Venue', rating: 4.9, description: 'Grand Ballroom & Utshab Hall', rate_label: 'BDT 3,50,000', price: 350000, status: 'Approved' },
-        { vendor_id: 4, name: 'Floral Artistry BD', category: 'Décor', rating: 4.7, description: 'Custom Holud & Reception Stage Décor', rate_label: 'BDT 1,20,000', price: 120000, status: 'Approved' },
-        { vendor_id: 5, name: 'Elegance Bridal Studio', category: 'Makeup & Styling', rating: 4.6, description: 'Bridal Makeover & Mehendi', rate_label: 'BDT 65,000', price: 65000, status: 'Pending' }
+      ceremonies: [
+        { name: 'Mehendi & Sangeet', dateTime: '16 Dec 2026 • 6:00 PM', venue: 'Gulshan Club Lawn', coordinator: 'Sadman Mahmood', status: 'Confirmed' },
+        { name: 'Gaye Holud', dateTime: '17 Dec 2026 • 7:00 PM', venue: 'Bashundhara Convention Hall 2', coordinator: 'Sadman Mahmood', status: 'Confirmed' },
+        { name: 'Wedding & Reception', dateTime: '18 Dec 2026 • 7:30 PM', venue: 'Radisson Blu Grand Ballroom', coordinator: 'Sadman Mahmood', status: 'Setup Pending' }
       ],
+      vendors: structuredClone(VENDOR_CATALOG),
       bookings: [
         { booking_id: 501, vendor_name: 'Radisson Blu Dhaka', service_type: 'Grand Ballroom Venue', event_date: '2026-12-18', price: 350000, status: 'Confirmed' },
         { booking_id: 502, vendor_name: 'Floral Artistry BD', service_type: 'Holud & Stage Décor', event_date: '2026-12-17', price: 120000, status: 'Confirmed' },
@@ -1025,12 +1045,53 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('wedplan_cache')) || structuredClone(DEFAULT_STATE);
+    // Completely blank zero-history state for every newly created account
+    function createBlankAccountState() {
+      return {
+        weddingDate: 'Not Scheduled',
+        assignedPlanner: 'Unassigned',
+        budgetLimit: 0,
+        ceremonies: [],
+        vendors: structuredClone(VENDOR_CATALOG),
+        bookings: [],
+        tasks: [],
+        budgets: [],
+        payments: [],
+        guests: [],
+        incidents: []
+      };
+    }
+
+    function isDemoAccount(user) {
+      if (!user) return false;
+      const demoEmails = ['client@wedplan.bd', 'planner@wedplan.bd', 'vendor@wedplan.bd', 'admin@wedplan.bd'];
+      return Boolean(user.isDemo || demoEmails.includes(user.email));
+    }
+
+    function getUserStorageKey(user) {
+      return `wedplan_state_${user.email.toLowerCase()}`;
+    }
+
+    function loadUserWorkspaceState(user) {
+      const key = getUserStorageKey(user);
+      const saved = localStorage.getItem(key);
+      if (saved) {
+        return JSON.parse(saved);
+      }
+      const freshState = isDemoAccount(user)
+        ? structuredClone(DEMO_STATE)
+        : createBlankAccountState();
+      localStorage.setItem(key, JSON.stringify(freshState));
+      return freshState;
+    }
+
     let currentUser = JSON.parse(sessionStorage.getItem('wedplan_user')) || null;
+    let state = currentUser ? loadUserWorkspaceState(currentUser) : createBlankAccountState();
     let selectedVendorToBook = null;
 
     function saveLocalCache() {
-      localStorage.setItem('wedplan_cache', JSON.stringify(state));
+      if (!currentUser) return;
+      localStorage.setItem(getUserStorageKey(currentUser), JSON.stringify(state));
     }
 
     function setDbStatus(synced) {
@@ -1081,8 +1142,9 @@
         setDbStatus(true);
         enterWorkspace(user);
       } catch (err) {
-        const allLocalUsers = [...Object.values(DEMO_USERS), ADMIN_FALLBACK];
-        const match = allLocalUsers.find(u => u.email === email && password === '123456');
+        const registeredAccounts = JSON.parse(localStorage.getItem('wedplan_registered_users') || '[]');
+        const allLocalUsers = [...Object.values(DEMO_USERS), ADMIN_FALLBACK, ...registeredAccounts];
+        const match = allLocalUsers.find(u => u.email.toLowerCase() === email.toLowerCase() && (u.password ? u.password === password : password === '123456'));
         if (match) {
           setDbStatus(false);
           enterWorkspace(match);
@@ -1106,7 +1168,7 @@
         return;
       }
 
-      let user = { user_id: Date.now(), name, email, role };
+      let user = { user_id: Date.now(), name, email, role, isDemo: false };
       try {
         const res = await fetch('/api/users', {
           method: 'POST',
@@ -1118,16 +1180,24 @@
           showToast(data.error || 'Registration failed.');
           return;
         }
-        user = data;
+        user = { ...data, isDemo: false };
         setDbStatus(true);
       } catch (err) {
         setDbStatus(false);
       }
 
+      // Store local fallback credentials and explicitly clear any prior history for this email
+      const registeredAccounts = JSON.parse(localStorage.getItem('wedplan_registered_users') || '[]')
+        .filter(u => u.email.toLowerCase() !== email.toLowerCase());
+      registeredAccounts.push({ user_id: user.user_id, name, email, password, role, isDemo: false });
+      localStorage.setItem('wedplan_registered_users', JSON.stringify(registeredAccounts));
+
+      localStorage.removeItem(getUserStorageKey(user));
+
       document.getElementById('regName').value = '';
       document.getElementById('regEmail').value = '';
       document.getElementById('regPassword').value = '';
-      showToast(`Account created for ${user.name} (${user.role})!`);
+      showToast(`Fresh account created for ${user.name} (${user.role})!`);
       enterWorkspace(user);
     }
 
@@ -1145,12 +1215,16 @@
       }
       currentUser = user;
       sessionStorage.setItem('wedplan_user', JSON.stringify(user));
+      state = loadUserWorkspaceState(user);
 
       applyRoleTheme(user.role);
 
       document.getElementById('authLanding').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('activeUserPill').innerText = `${user.role} • ${user.name}`;
+      document.getElementById('headerWeddingMeta').innerText = isDemoAccount(user)
+        ? 'Wedding ID: #WED-101 • Dhaka, BD'
+        : `${user.name}'s Workspace • Clean Account`;
 
       applyRolePermissions(user.role);
       renderAll();
@@ -1182,7 +1256,8 @@
       });
 
       document.getElementById('dashboardClientActions').classList.toggle('hidden', role !== 'Client');
-      document.getElementById('dashboardDeadlineAlert').classList.toggle('hidden', role === 'Admin');
+      const hasUrgentTasks = state.tasks.some(t => t.status === 'Due Soon');
+      document.getElementById('dashboardDeadlineAlert').classList.toggle('hidden', role === 'Admin' || !hasUrgentTasks);
 
       document.getElementById('vendorMarketplaceBlock').classList.toggle('hidden', role === 'Vendor');
       document.getElementById('conflictSimBtn').classList.toggle('hidden', role !== 'Client' && role !== 'Planner');
@@ -1231,15 +1306,22 @@
         const res = await fetch('/api/bootstrap');
         if (!res.ok) throw new Error('Backend offline');
         const data = await res.json();
-        state.vendors = data.vendors || state.vendors;
-        state.bookings = data.bookings || state.bookings;
-        state.tasks = data.tasks || state.tasks;
-        state.budgets = data.budgets || state.budgets;
-        state.payments = data.payments || state.payments;
-        state.guests = data.guests || state.guests;
-        state.incidents = data.incidents || state.incidents;
-        saveLocalCache();
         setDbStatus(true);
+
+        // Only hydrate shared demo records for Demo/Admin accounts; new accounts stay 100% blank
+        if (currentUser && isDemoAccount(currentUser)) {
+          state.vendors = data.vendors || state.vendors;
+          state.bookings = data.bookings || state.bookings;
+          state.tasks = data.tasks || state.tasks;
+          state.budgets = data.budgets || state.budgets;
+          state.payments = data.payments || state.payments;
+          state.guests = data.guests || state.guests;
+          state.incidents = data.incidents || state.incidents;
+          saveLocalCache();
+        } else if (currentUser && data.vendors) {
+          state.vendors = data.vendors;
+          saveLocalCache();
+        }
       } catch (err) {
         setDbStatus(false);
       }
@@ -1253,10 +1335,10 @@
     }
 
     // =========================================================================
-    // RENDER FUNCTIONS (ROLE-AWARE)
+    // RENDER FUNCTIONS (ROLE-AWARE & EMPTY-STATE SAFE)
     // =========================================================================
     function formatBDT(num) {
-      return 'BDT ' + Number(num).toLocaleString('en-IN');
+      return 'BDT ' + Number(num || 0).toLocaleString('en-IN');
     }
 
     function formatDateStr(d) {
@@ -1265,6 +1347,7 @@
     }
 
     function renderAll() {
+      renderCeremonies();
       renderVendors();
       renderBookings();
       renderTasks();
@@ -1273,6 +1356,23 @@
       renderIncidents();
       renderVendorQueue();
       updateKPIs();
+    }
+
+    function renderCeremonies() {
+      const tbody = document.getElementById('ceremonyTableBody');
+      if (!state.ceremonies.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-row">No ceremonies scheduled yet. Create a wedding plan or add a schedule to begin.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.ceremonies.map(c => `
+        <tr>
+          <td>${c.name}</td>
+          <td>${c.dateTime}</td>
+          <td>${c.venue}</td>
+          <td>${c.coordinator}</td>
+          <td><span class="badge ${c.status === 'Confirmed' ? 'badge-success' : 'badge-warning'}">${c.status}</span></td>
+        </tr>
+      `).join('');
     }
 
     function renderVendors() {
@@ -1318,6 +1418,10 @@
 
     function renderBookings() {
       const tbody = document.getElementById('bookingsTableBody');
+      if (!state.bookings.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-row">No vendor bookings yet. Request a booking from the directory above.</td></tr>';
+        return;
+      }
       tbody.innerHTML = state.bookings.map(b => `
         <tr>
           <td><strong>#BK-${b.booking_id}</strong></td>
@@ -1334,6 +1438,10 @@
       const role = currentUser ? currentUser.role : 'Client';
       const canComplete = role === 'Client' || role === 'Planner';
       const tbody = document.getElementById('tasksTableBody');
+      if (!state.tasks.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-row">No tasks created yet. Click "+ Add Task (3.1)" to add preparation milestones.</td></tr>';
+        return;
+      }
       tbody.innerHTML = state.tasks.map((t, idx) => {
         const badgeCls = t.status === 'Completed' ? 'badge-success' : (t.status === 'Due Soon' ? 'badge-danger' : 'badge-warning');
         return `
@@ -1350,35 +1458,61 @@
     }
 
     function renderBudgetsAndPayments() {
-      document.getElementById('budgetTableBody').innerHTML = state.budgets.map(b => {
-        const allocated = Number(b.allocated);
-        const paid = Number(b.paid);
-        const due = Math.max(0, allocated - paid);
-        const pct = Math.min(100, Math.round((paid / allocated) * 100));
-        return `
-          <tr>
-            <td><strong>${b.category}</strong></td>
-            <td>${formatBDT(allocated)}</td>
-            <td>${formatBDT(paid)}</td>
-            <td>${formatBDT(due)}</td>
-            <td><span class="badge ${due === 0 ? 'badge-success' : 'badge-warning'}">${pct}% Paid</span></td>
-          </tr>
-        `;
-      }).join('');
+      const budgetBody = document.getElementById('budgetTableBody');
+      if (!state.budgets.length) {
+        budgetBody.innerHTML = '<tr><td colspan="5" class="empty-row">No budget allocations or payments recorded yet.</td></tr>';
+      } else {
+        budgetBody.innerHTML = state.budgets.map(b => {
+          const allocated = Number(b.allocated);
+          const paid = Number(b.paid);
+          const due = Math.max(0, allocated - paid);
+          const pct = allocated > 0 ? Math.min(100, Math.round((paid / allocated) * 100)) : 100;
+          return `
+            <tr>
+              <td><strong>${b.category}</strong></td>
+              <td>${formatBDT(allocated)}</td>
+              <td>${formatBDT(paid)}</td>
+              <td>${formatBDT(due)}</td>
+              <td><span class="badge ${due === 0 ? 'badge-success' : 'badge-warning'}">${pct}% Paid</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
 
-      document.getElementById('paymentsTableBody').innerHTML = state.payments.map(p => `
-        <tr>
-          <td><strong>${p.txn_id}</strong></td>
-          <td>${p.category}</td>
-          <td>${p.method}</td>
-          <td>${formatBDT(p.amount)}</td>
-          <td><span class="badge badge-success">${p.status}</span></td>
-        </tr>
-      `).join('');
+      const payBody = document.getElementById('paymentsTableBody');
+      if (!state.payments.length) {
+        payBody.innerHTML = '<tr><td colspan="5" class="empty-row">No payment transactions recorded yet.</td></tr>';
+      } else {
+        payBody.innerHTML = state.payments.map(p => `
+          <tr>
+            <td><strong>${p.txn_id}</strong></td>
+            <td>${p.category}</td>
+            <td>${p.method}</td>
+            <td>${formatBDT(p.amount)}</td>
+            <td><span class="badge badge-success">${p.status}</span></td>
+          </tr>
+        `).join('');
+      }
     }
 
     function renderGuests() {
-      document.getElementById('guestsTableBody').innerHTML = state.guests.map(g => {
+      const tbody = document.getElementById('guestsTableBody');
+      const coupleTitle = document.getElementById('inviteCoupleTitle');
+      const dateVenueText = document.getElementById('inviteDateVenueText');
+      const rsvpStatusText = document.getElementById('rsvpStatusText');
+      const rsvpButtons = document.getElementById('inviteRsvpButtons');
+
+      coupleTitle.innerText = currentUser ? currentUser.name : 'Wedding Celebration';
+      dateVenueText.innerHTML = `<strong>${state.weddingDate}</strong><br/>Dhaka, Bangladesh`;
+
+      if (!state.guests.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-row">No guests added yet. Click "+ Add Guest (7.1)" to build your guest list.</td></tr>';
+        rsvpStatusText.innerText = 'No guests in directory yet.';
+        rsvpButtons.innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = state.guests.map(g => {
         const rsvpBadge = g.rsvp_status === 'Accepted' ? 'badge-success' : (g.rsvp_status === 'Declined' ? 'badge-danger' : 'badge-warning');
         return `
           <tr>
@@ -1391,15 +1525,21 @@
         `;
       }).join('');
 
-      const guest3 = state.guests.find(g => g.guest_id === 3);
-      if (guest3) {
-        document.getElementById('rsvpStatusText').innerText =
-          `Guest: ${guest3.name} (#GST-03) — Status: ${guest3.rsvp_status.toUpperCase()}`;
-      }
+      const targetGuest = state.guests.find(g => g.rsvp_status === 'Pending') || state.guests[0];
+      rsvpStatusText.innerText = `Guest: ${targetGuest.name} (#GST-0${targetGuest.guest_id}) — Status: ${targetGuest.rsvp_status.toUpperCase()}`;
+      rsvpButtons.innerHTML = `
+        <button class="btn btn-primary" onclick="updateGuestRsvp(${targetGuest.guest_id}, 'Accepted')">Mark Accepted</button>
+        <button class="btn btn-outline" onclick="updateGuestRsvp(${targetGuest.guest_id}, 'Declined')">Mark Declined</button>
+      `;
     }
 
     function renderIncidents() {
-      document.getElementById('incidentsTableBody').innerHTML = state.incidents.map(inc => `
+      const tbody = document.getElementById('incidentsTableBody');
+      if (!state.incidents.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="empty-row">No contingency incidents logged.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.incidents.map(inc => `
         <tr>
           <td><strong>#INC-${inc.incident_id}</strong></td>
           <td>${inc.issue}</td>
@@ -1410,8 +1550,11 @@
     }
 
     function updateKPIs() {
+      document.getElementById('kpiDate').innerText = state.weddingDate || 'Not Scheduled';
+      document.getElementById('kpiPlanner').innerText = 'Planner: ' + (state.assignedPlanner || 'Unassigned');
+
       const totalPaid = state.budgets.reduce((s, b) => s + Number(b.paid), 0);
-      const budgetPct = Math.min(100, Math.round((totalPaid / state.budgetLimit) * 100));
+      const budgetPct = state.budgetLimit > 0 ? Math.min(100, Math.round((totalPaid / state.budgetLimit) * 100)) : 0;
       document.getElementById('kpiBudgetPaid').innerText = formatBDT(totalPaid);
       document.getElementById('kpiBudgetLimit').innerText = `Out of ${formatBDT(state.budgetLimit)} Limit`;
       document.getElementById('kpiBudgetBar').style.width = budgetPct + '%';
@@ -1432,7 +1575,7 @@
     function openBookModal(vendorId) {
       selectedVendorToBook = state.vendors.find(v => v.vendor_id === vendorId);
       document.getElementById('bookModalDesc').innerHTML =
-        `Booking <strong>${selectedVendorToBook.name}</strong> (${selectedVendorToBook.rate_label || formatBDT(selectedVendorToBook.price)}). System checks MySQL calendar for double-booking conflicts.`;
+        `Booking <strong>${selectedVendorToBook.name}</strong> (${selectedVendorToBook.rate_label || formatBDT(selectedVendorToBook.price)}). System checks calendar for double-booking conflicts.`;
       openModal('bookVendorModal');
     }
 
@@ -1441,47 +1584,104 @@
       const v = selectedVendorToBook;
       closeModals();
 
-      try {
-        const res = await fetch('/api/bookings', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            vendor_name: v.name,
-            service_type: v.category,
-            event_date,
-            price: v.price
-          })
-        });
-        if (res.status === 409) {
-          openModal('conflictModal');
-          return;
-        }
-        if (!res.ok) throw new Error('API error');
-        const created = await res.json();
-        state.bookings.push(created);
-        setDbStatus(true);
-        saveLocalCache();
-        renderBookings();
-        showToast(`Booking Confirmed (#BK-${created.booking_id}) & saved to FreeDB!`);
-      } catch (err) {
-        const conflict = state.bookings.some(b => b.vendor_name === v.name && formatDateStr(b.event_date) === event_date);
-        if (conflict) { openModal('conflictModal'); return; }
-        const booking_id = 501 + state.bookings.length;
-        state.bookings.push({ booking_id, vendor_name: v.name, service_type: v.category, event_date, price: v.price, status: 'Confirmed' });
-        setDbStatus(false);
-        saveLocalCache();
-        renderBookings();
-        showToast(`Booking Confirmed (#BK-${booking_id}) in Local Cache!`);
+      const conflict = state.bookings.some(b => b.vendor_name === v.name && formatDateStr(b.event_date) === event_date);
+      if (conflict) {
+        openModal('conflictModal');
+        return;
       }
+
+      if (currentUser && isDemoAccount(currentUser)) {
+        try {
+          const res = await fetch('/api/bookings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              vendor_name: v.name,
+              service_type: v.category,
+              event_date,
+              price: v.price
+            })
+          });
+          if (res.status === 409) {
+            openModal('conflictModal');
+            return;
+          }
+          if (!res.ok) throw new Error('API error');
+          const created = await res.json();
+          state.bookings.push(created);
+          setDbStatus(true);
+          saveLocalCache();
+          renderBookings();
+          showToast(`Booking Confirmed (#BK-${created.booking_id}) & saved to FreeDB!`);
+          return;
+        } catch (err) {
+          setDbStatus(false);
+        }
+      }
+
+      const booking_id = 501 + state.bookings.length;
+      state.bookings.push({ booking_id, vendor_name: v.name, service_type: v.category, event_date, price: v.price, status: 'Confirmed' });
+      saveLocalCache();
+      renderBookings();
+      showToast(`Booking Confirmed (#BK-${booking_id})!`);
+    }
+
+    function addTask() {
+      const description = document.getElementById('newTaskDesc').value.trim();
+      const assignee = document.getElementById('newTaskAssignee').value.trim() || 'Client';
+      const due_date = document.getElementById('newTaskDue').value.trim() || 'TBD';
+      if (!description) return;
+
+      state.tasks.push({
+        task_id: state.tasks.length + 1,
+        description,
+        assignee,
+        due_date,
+        status: 'In Progress'
+      });
+
+      document.getElementById('newTaskDesc').value = '';
+      document.getElementById('newTaskAssignee').value = '';
+      document.getElementById('newTaskDue').value = '';
+      closeModals();
+      saveLocalCache();
+      renderTasks();
+      updateKPIs();
+      showToast('Milestone task added (Case 3.1)!');
+    }
+
+    function addCeremony() {
+      const name = document.getElementById('ceremonyNameInput').value.trim();
+      const dateTime = document.getElementById('ceremonyTimeInput').value.trim();
+      const venue = document.getElementById('ceremonyVenueInput').value.trim();
+      if (!name || !dateTime || !venue) return;
+
+      state.ceremonies.push({
+        name,
+        dateTime,
+        venue,
+        coordinator: state.assignedPlanner || 'Unassigned',
+        status: 'Confirmed'
+      });
+
+      document.getElementById('ceremonyNameInput').value = '';
+      document.getElementById('ceremonyTimeInput').value = '';
+      document.getElementById('ceremonyVenueInput').value = '';
+      closeModals();
+      saveLocalCache();
+      renderCeremonies();
+      showToast('Ceremony schedule updated (Case 3.2)!');
     }
 
     async function completeTask(taskId, idx) {
-      try {
-        const res = await fetch(`/api/tasks/${taskId}/complete`, { method: 'PATCH' });
-        if (!res.ok) throw new Error('API error');
-        setDbStatus(true);
-      } catch (err) {
-        setDbStatus(false);
+      if (currentUser && isDemoAccount(currentUser)) {
+        try {
+          const res = await fetch(`/api/tasks/${taskId}/complete`, { method: 'PATCH' });
+          if (!res.ok) throw new Error('API error');
+          setDbStatus(true);
+        } catch (err) {
+          setDbStatus(false);
+        }
       }
       state.tasks[idx].status = 'Completed';
       saveLocalCache();
@@ -1495,6 +1695,7 @@
       const amount = Number(document.getElementById('payAmountInput').value);
       const method = document.getElementById('payMethodSelect').value;
       if (!amount || amount <= 0) return;
+      document.getElementById('payAmountInput').value = '';
       closeModals();
 
       let receipt = {
@@ -1505,21 +1706,34 @@
         status: 'Verified'
       };
 
-      try {
-        const res = await fetch('/api/payments', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ category, method, amount })
-        });
-        if (!res.ok) throw new Error('API error');
-        receipt = await res.json();
-        setDbStatus(true);
-      } catch (err) {
-        setDbStatus(false);
+      if (currentUser && isDemoAccount(currentUser)) {
+        try {
+          const res = await fetch('/api/payments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ category, method, amount })
+          });
+          if (!res.ok) throw new Error('API error');
+          receipt = await res.json();
+          setDbStatus(true);
+        } catch (err) {
+          setDbStatus(false);
+        }
       }
 
-      const bItem = state.budgets.find(b => b.category === category);
-      if (bItem) bItem.paid = Number(bItem.paid) + amount;
+      let bItem = state.budgets.find(b => b.category === category);
+      if (bItem) {
+        bItem.paid = Number(bItem.paid) + amount;
+        if (bItem.allocated < bItem.paid) bItem.allocated = bItem.paid;
+      } else {
+        state.budgets.push({
+          budget_id: state.budgets.length + 1,
+          category,
+          allocated: amount,
+          paid: amount
+        });
+      }
+
       state.payments.unshift(receipt);
       saveLocalCache();
       renderBudgetsAndPayments();
@@ -1542,17 +1756,19 @@
         rsvp_status: 'Pending'
       };
 
-      try {
-        const res = await fetch('/api/guests', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, side })
-        });
-        if (!res.ok) throw new Error('API error');
-        newGuest = await res.json();
-        setDbStatus(true);
-      } catch (err) {
-        setDbStatus(false);
+      if (currentUser && isDemoAccount(currentUser)) {
+        try {
+          const res = await fetch('/api/guests', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, side })
+          });
+          if (!res.ok) throw new Error('API error');
+          newGuest = await res.json();
+          setDbStatus(true);
+        } catch (err) {
+          setDbStatus(false);
+        }
       }
 
       state.guests.push(newGuest);
@@ -1563,12 +1779,18 @@
     }
 
     async function sendAllInvites() {
-      try {
-        const res = await fetch('/api/guests/send-invites', { method: 'POST' });
-        if (!res.ok) throw new Error('API error');
-        setDbStatus(true);
-      } catch (err) {
-        setDbStatus(false);
+      if (!state.guests.length) {
+        showToast('Add guests first before sending invitations.');
+        return;
+      }
+      if (currentUser && isDemoAccount(currentUser)) {
+        try {
+          const res = await fetch('/api/guests/send-invites', { method: 'POST' });
+          if (!res.ok) throw new Error('API error');
+          setDbStatus(true);
+        } catch (err) {
+          setDbStatus(false);
+        }
       }
       state.guests.forEach(g => g.invite_status = 'Sent');
       saveLocalCache();
@@ -1577,16 +1799,18 @@
     }
 
     async function updateGuestRsvp(guestId, rsvp_status) {
-      try {
-        const res = await fetch(`/api/guests/${guestId}/rsvp`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ rsvp_status })
-        });
-        if (!res.ok) throw new Error('API error');
-        setDbStatus(true);
-      } catch (err) {
-        setDbStatus(false);
+      if (currentUser && isDemoAccount(currentUser)) {
+        try {
+          const res = await fetch(`/api/guests/${guestId}/rsvp`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rsvp_status })
+          });
+          if (!res.ok) throw new Error('API error');
+          setDbStatus(true);
+        } catch (err) {
+          setDbStatus(false);
+        }
       }
       const g = state.guests.find(item => item.guest_id === guestId);
       if (g) g.rsvp_status = rsvp_status;
@@ -1599,6 +1823,9 @@
     async function triggerContingency() {
       const issue = document.getElementById('incidentIssueInput').value.trim();
       const action_taken = document.getElementById('incidentActionInput').value.trim();
+      if (!issue || !action_taken) return;
+      document.getElementById('incidentIssueInput').value = '';
+      document.getElementById('incidentActionInput').value = '';
       closeModals();
 
       let incident = {
@@ -1608,17 +1835,19 @@
         status: 'Active Plan'
       };
 
-      try {
-        const res = await fetch('/api/incidents', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ issue, action_taken })
-        });
-        if (!res.ok) throw new Error('API error');
-        incident = await res.json();
-        setDbStatus(true);
-      } catch (err) {
-        setDbStatus(false);
+      if (currentUser && isDemoAccount(currentUser)) {
+        try {
+          const res = await fetch('/api/incidents', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ issue, action_taken })
+          });
+          if (!res.ok) throw new Error('API error');
+          incident = await res.json();
+          setDbStatus(true);
+        } catch (err) {
+          setDbStatus(false);
+        }
       }
 
       state.incidents.unshift(incident);
@@ -1645,6 +1874,7 @@
 
       const v = state.vendors.find(item => item.name === vendor_name);
       if (v) v.rating = Number(((Number(v.rating) + rating) / 2).toFixed(1));
+      document.getElementById('fbCommentInput').value = '';
       saveLocalCache();
       renderVendors();
       renderVendorQueue();
@@ -1668,18 +1898,25 @@
     }
 
     function updateWeddingPlan() {
-      document.getElementById('kpiDate').innerText = document.getElementById('newWedDate').value;
-      state.budgetLimit = Number(document.getElementById('newWedBudget').value) || 1200000;
+      const wedDate = document.getElementById('newWedDate').value.trim();
+      const budgetLimit = Number(document.getElementById('newWedBudget').value);
+      if (wedDate) state.weddingDate = wedDate;
+      if (budgetLimit > 0) state.budgetLimit = budgetLimit;
+      document.getElementById('newWedDate').value = '';
+      document.getElementById('newWedBudget').value = '';
       closeModals();
       saveLocalCache();
+      renderGuests();
       updateKPIs();
       showToast('Wedding Plan updated & confirmed (Cases 2.1/2.4)!');
     }
 
     function assignPlanner() {
       const planner = document.getElementById('plannerSelectInput').value;
-      document.getElementById('kpiPlanner').innerText = 'Planner: ' + planner;
+      state.assignedPlanner = planner;
       closeModals();
+      saveLocalCache();
+      updateKPIs();
       showToast(`Planner ${planner} assigned (Case 2.5)!`);
     }
 
