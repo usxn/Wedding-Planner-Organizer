@@ -479,7 +479,7 @@
         <button class="nav-btn" data-sec="budget" onclick="showSection('budget', this)">Budget & Payments <span class="nav-tag">4.0</span></button>
         <button class="nav-btn" data-sec="guests" onclick="showSection('guests', this)">Guests & RSVP <span class="nav-tag">7.0</span></button>
         <button class="nav-btn" data-sec="contingency" onclick="showSection('contingency', this)">Contingency & Feedback <span class="nav-tag">5.0/6.0</span></button>
-        <button class="nav-btn" data-sec="auth" onclick="showSection('auth', this)">User & Vendor Admin <span class="nav-tag">1.0</span></button>
+        <button class="nav-btn" data-sec="auth" onclick="showSection('auth', this)">Vendor Verification <span class="nav-tag">1.0</span></button>
       </aside>
 
       <!-- Main Workspace -->
@@ -492,13 +492,13 @@
               <h2>Wedding Planning Dashboard</h2>
               <p id="roleSubtitle">Centralized overview of schedule, budget, bookings & tasks.</p>
             </div>
-            <div class="header-actions">
+            <div class="header-actions" id="dashboardClientActions">
               <button class="btn btn-outline" onclick="openModal('assignPlannerModal')">Assign Planner (2.5)</button>
               <button class="btn btn-primary" onclick="openModal('newEventModal')">+ Create Wedding Plan (2.1)</button>
             </div>
           </div>
 
-          <div class="alert-box">
+          <div class="alert-box" id="dashboardDeadlineAlert">
             <span><strong>Deadline Reminder (Case 2.7):</strong> Final catering headcount & advance balance due in <strong>4 days</strong>.</span>
             <button class="btn btn-outline btn-sm" onclick="navigateTo('guests')">Review RSVPs</button>
           </div>
@@ -549,28 +549,30 @@
         <section id="vendors" class="section">
           <div class="page-header">
             <div>
-              <h2>Vendor Directory & Conflict-Free Booking</h2>
-              <p>Use Cases 2.2, 2.3 & 2.6 — Search approved vendors, calculate cost, and prevent double bookings.</p>
+              <h2 id="vendorsPageTitle">Vendor Directory & Conflict-Free Booking</h2>
+              <p id="vendorsPageDesc">Use Cases 2.2, 2.3 & 2.6 — Search approved vendors, calculate cost, and prevent double bookings.</p>
             </div>
-            <button class="btn btn-danger" onclick="openModal('conflictModal')">Simulate Double-Booking Conflict</button>
+            <button class="btn btn-danger" id="conflictSimBtn" onclick="openModal('conflictModal')">Simulate Double-Booking Conflict</button>
           </div>
 
-          <div class="filter-bar">
-            <input type="text" id="vendorSearchInput" placeholder="Search vendor by name or service..." oninput="renderVendors()" />
-            <select id="vendorCategoryFilter" onchange="renderVendors()">
-              <option value="All">All Categories</option>
-              <option value="Catering">Catering</option>
-              <option value="Photography">Photography</option>
-              <option value="Venue">Venue</option>
-              <option value="Décor">Décor & Lighting</option>
-              <option value="Makeup & Styling">Makeup & Styling</option>
-            </select>
-          </div>
+          <div id="vendorMarketplaceBlock">
+            <div class="filter-bar">
+              <input type="text" id="vendorSearchInput" placeholder="Search vendor by name or service..." oninput="renderVendors()" />
+              <select id="vendorCategoryFilter" onchange="renderVendors()">
+                <option value="All">All Categories</option>
+                <option value="Catering">Catering</option>
+                <option value="Photography">Photography</option>
+                <option value="Venue">Venue</option>
+                <option value="Décor">Décor & Lighting</option>
+                <option value="Makeup & Styling">Makeup & Styling</option>
+              </select>
+            </div>
 
-          <div class="grid-2" id="vendorCardsGrid"></div>
+            <div class="grid-2" id="vendorCardsGrid"></div>
+          </div>
 
           <div class="card">
-            <h3>Active Vendor Bookings (Entity: Booking)</h3>
+            <h3 id="bookingsCardTitle">Active Vendor Bookings (Entity: Booking)</h3>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -589,7 +591,7 @@
               <h2>Event & Task Management</h2>
               <p>Use Cases 3.1, 3.2 & 3.3 — Track milestone completion, handle schedule updates, and log completed events.</p>
             </div>
-            <div class="header-actions">
+            <div class="header-actions" id="eventScheduleActions">
               <button class="btn btn-outline" onclick="openModal('modifyEventModal')">Modify Schedule (3.2)</button>
               <button class="btn btn-primary" onclick="showToast('Event #WED-101 completion checklist verified & archived (Case 3.3)!')">Log Completed Event (3.3)</button>
             </div>
@@ -612,13 +614,13 @@
         <section id="budget" class="section">
           <div class="page-header">
             <div>
-              <h2>Budget & Payment Management</h2>
-              <p>Use Cases 4.1, 4.2 & 4.3 — Category cost roll-ups, payment gateway verification, and transaction receipts.</p>
+              <h2 id="budgetPageTitle">Budget & Payment Management</h2>
+              <p id="budgetPageDesc">Use Cases 4.1, 4.2 & 4.3 — Category cost roll-ups, payment gateway verification, and transaction receipts.</p>
             </div>
-            <button class="btn btn-primary" onclick="openModal('paymentModal')">Make Vendor Payment (4.2)</button>
+            <button class="btn btn-primary" id="makePaymentBtn" onclick="openModal('paymentModal')">Make Vendor Payment (4.2)</button>
           </div>
 
-          <div class="card" style="margin-bottom:20px;">
+          <div class="card" id="budgetLedgerCard" style="margin-bottom:20px;">
             <h3>Category-Wise Budget Ledger (Entity: Budget)</h3>
             <div class="table-wrap">
               <table>
@@ -669,7 +671,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card" id="guestInvitePreviewCard">
               <p style="font-size:11px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; text-align:center;">Digital Invitation & RSVP Card (Case 7.3)</p>
               <div class="invite-card">
                 <p style="font-size:11px; letter-spacing:1px; color:var(--muted);">YOU ARE CORDIALLY INVITED TO THE WEDDING OF</p>
@@ -692,7 +694,7 @@
               <h2>Emergency Contingency & Vendor Feedback</h2>
               <p>Use Cases 5.1–5.3 & 6.1–6.3 — Disruption response plan, incident logging & post-event vendor ratings.</p>
             </div>
-            <button class="btn btn-danger" onclick="openModal('contingencyModal')">Trigger Contingency Response (6.1)</button>
+            <button class="btn btn-danger" id="triggerContingencyBtn" onclick="openModal('contingencyModal')">Trigger Contingency Response (6.1)</button>
           </div>
 
           <div class="grid-2">
@@ -709,7 +711,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card" id="vendorFeedbackCard">
               <h3>Submit Vendor Feedback & Rating (Entity: Feedback)</h3>
               <div class="form-group" style="margin-top:10px;">
                 <label>Select Completed Booking</label>
@@ -976,7 +978,7 @@
     }
 
     // =========================================================================
-    // AUTHENTICATION FLOW (SIGN IN, SIGN UP, ONE-CLICK DEMO ACCOUNTS)
+    // AUTHENTICATION & STRICT ROLE-BASED ACCESS CONTROL (RBAC)
     // =========================================================================
     function toggleAuthTab(tab) {
       document.getElementById('tabSignIn').classList.toggle('active', tab === 'signin');
@@ -993,7 +995,6 @@
         return;
       }
 
-      // Check demo credentials locally first if backend offline, otherwise verify via MySQL
       try {
         const res = await fetch('/api/login', {
           method: 'POST',
@@ -1084,6 +1085,7 @@
     }
 
     function applyRolePermissions(role) {
+      // 1. Sidebar tab access per role
       const roleAccess = {
         Client: ['dashboard', 'vendors', 'events', 'budget', 'guests', 'contingency'],
         Planner: ['dashboard', 'vendors', 'events', 'budget', 'guests', 'contingency'],
@@ -1098,17 +1100,49 @@
         btn.classList.toggle('hidden', !allowed.includes(sec));
       });
 
-      // If logged in as a registered Guest, show only the personal RSVP card
+      // 2. Fine-grained feature & button visibility per role
+      // Dashboard plan creation & planner assignment -> Client only
+      document.getElementById('dashboardClientActions').classList.toggle('hidden', role !== 'Client');
+      document.getElementById('dashboardDeadlineAlert').classList.toggle('hidden', role === 'Admin');
+
+      // Vendors & Booking -> Vendor sees only their active bookings; Admin views directory read-only
+      document.getElementById('vendorMarketplaceBlock').classList.toggle('hidden', role === 'Vendor');
+      document.getElementById('conflictSimBtn').classList.toggle('hidden', role !== 'Client' && role !== 'Planner');
+      document.getElementById('vendorsPageTitle').innerText = role === 'Vendor'
+        ? 'My Service Bookings (Entity: Booking)'
+        : 'Vendor Directory & Conflict-Free Booking';
+      document.getElementById('vendorsPageDesc').innerText = role === 'Vendor'
+        ? 'View confirmed and pending client bookings assigned to your service.'
+        : 'Use Cases 2.2, 2.3 & 2.6 — Search approved vendors, calculate cost, and prevent double bookings.';
+
+      // Events & Tasks -> Only Client & Planner can modify schedules or archive events
+      document.getElementById('eventScheduleActions').classList.toggle('hidden', role !== 'Client' && role !== 'Planner');
+
+      // Budget & Payments -> Only Client can initiate payments; Vendor sees only payment receipts
+      document.getElementById('makePaymentBtn').classList.toggle('hidden', role !== 'Client');
+      document.getElementById('budgetLedgerCard').classList.toggle('hidden', role === 'Vendor');
+      document.getElementById('budgetPageTitle').innerText = role === 'Vendor'
+        ? 'Received Payment Receipts (Entity: Payment)'
+        : 'Budget & Payment Management';
+      document.getElementById('budgetPageDesc').innerText = role === 'Vendor'
+        ? 'Verified payouts settled via bKash Merchant and SSLCOMMERZ.'
+        : 'Use Cases 4.1, 4.2 & 4.3 — Category cost roll-ups, payment gateway verification, and transaction receipts.';
+
+      // Guests & RSVP -> Guest sees personal RSVP card only; Client/Planner see organizer controls
       const isGuest = role === 'Guest';
       document.getElementById('guestOrganizerActions').classList.toggle('hidden', isGuest);
       document.getElementById('guestDirectoryCard').classList.toggle('hidden', isGuest);
 
+      // Contingency & Feedback -> Only Planner/Admin trigger contingency; only Client submits feedback
+      document.getElementById('triggerContingencyBtn').classList.toggle('hidden', role !== 'Planner' && role !== 'Admin');
+      document.getElementById('vendorFeedbackCard').classList.toggle('hidden', role !== 'Client');
+
       const subtitles = {
         Client: 'Viewing as <strong>Client</strong> — Manage wedding budget, vendor bookings, tasks & guest list.',
         Planner: 'Viewing as <strong>Wedding Planner</strong> — Coordinate timelines, tasks, vendors & contingency plans.',
-        Vendor: 'Viewing as <strong>Service Vendor</strong> — Manage bookings, event schedules & payments.',
+        Vendor: 'Viewing as <strong>Service Vendor</strong> — Manage bookings, event schedules & payment receipts.',
         Guest: 'Viewing as <strong>Invited Guest</strong> — View your personal wedding invitation & submit RSVP.',
-        Admin: 'Viewing as <strong>System Administrator</strong> — Approve vendor credentials & monitor incidents.'
+        Admin: 'Viewing as <strong>System Administrator</strong> — Approve vendor credentials & monitor system status.'
       };
       document.getElementById('roleSubtitle').innerHTML = subtitles[role] || '';
 
@@ -1147,7 +1181,7 @@
     }
 
     // =========================================================================
-    // RENDER FUNCTIONS
+    // RENDER FUNCTIONS (ROLE-AWARE)
     // =========================================================================
     function formatBDT(num) {
       return 'BDT ' + Number(num).toLocaleString('en-IN');
@@ -1170,6 +1204,8 @@
     }
 
     function renderVendors() {
+      const role = currentUser ? currentUser.role : 'Client';
+      const canBook = role === 'Client' || role === 'Planner';
       const q = document.getElementById('vendorSearchInput').value.toLowerCase();
       const cat = document.getElementById('vendorCategoryFilter').value;
       const grid = document.getElementById('vendorCardsGrid');
@@ -1186,8 +1222,8 @@
             <span class="badge badge-success">★ ${Number(v.rating).toFixed(1)} (Approved)</span>
           </div>
           <p style="font-size:13px; color:var(--muted); margin:8px 0;">Category: ${v.category} • ${v.description || ''}</p>
-          <p style="font-size:14px; font-weight:600; margin-bottom:12px;">Package Rate: ${v.rate_label || formatBDT(v.price)}</p>
-          <button class="btn btn-primary" onclick="openBookModal(${v.vendor_id})">Request Booking (2.6)</button>
+          <p style="font-size:14px; font-weight:600; margin-bottom:${canBook ? '12px' : '0'};">Package Rate: ${v.rate_label || formatBDT(v.price)}</p>
+          ${canBook ? `<button class="btn btn-primary" onclick="openBookModal(${v.vendor_id})">Request Booking (2.6)</button>` : ''}
         </div>
       `).join('');
     }
@@ -1223,6 +1259,8 @@
     }
 
     function renderTasks() {
+      const role = currentUser ? currentUser.role : 'Client';
+      const canComplete = role === 'Client' || role === 'Planner';
       const tbody = document.getElementById('tasksTableBody');
       tbody.innerHTML = state.tasks.map((t, idx) => {
         const badgeCls = t.status === 'Completed' ? 'badge-success' : (t.status === 'Due Soon' ? 'badge-danger' : 'badge-warning');
@@ -1233,7 +1271,7 @@
             <td>${t.assignee}</td>
             <td>${t.due_date}</td>
             <td><span class="badge ${badgeCls}">${t.status}</span></td>
-            <td>${t.status !== 'Completed' ? `<button class="btn btn-outline btn-sm" onclick="completeTask(${t.task_id}, ${idx})">Mark Done</button>` : '—'}</td>
+            <td>${(canComplete && t.status !== 'Completed') ? `<button class="btn btn-outline btn-sm" onclick="completeTask(${t.task_id}, ${idx})">Mark Done</button>` : '—'}</td>
           </tr>
         `;
       }).join('');
