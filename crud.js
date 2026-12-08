@@ -12,6 +12,22 @@ async function getBootstrapData() {
   return { vendors, bookings, tasks, budgets, payments, guests, incidents };
 }
 
+async function loginUser({ email, password }) {
+  const [rows] = await db.query(
+    'SELECT user_id, name, email, role, verified FROM wedplan_users WHERE email = ? AND password = ? LIMIT 1',
+    [email, password]
+  );
+  return rows[0] || null;
+}
+
+async function registerUser({ name, email, password, role }) {
+  const [res] = await db.query(
+    'INSERT INTO wedplan_users (name, email, password, role, verified) VALUES (?, ?, ?, ?, ?)',
+    [name, email, password || '123456', role, 1]
+  );
+  return { user_id: res.insertId, name, email, role, verified: 1 };
+}
+
 async function createBooking({ vendor_name, service_type, event_date, price }) {
   const [res] = await db.query(
     'INSERT INTO wedplan_bookings (vendor_name, service_type, event_date, price, status) VALUES (?, ?, ?, ?, ?)',
@@ -65,20 +81,14 @@ async function submitFeedback({ vendor_name, rating }) {
   );
 }
 
-async function registerUser({ name, email, role }) {
-  const [res] = await db.query(
-    'INSERT INTO wedplan_users (name, email, role, verified) VALUES (?, ?, ?, ?)',
-    [name, email, role, 1]
-  );
-  return { user_id: res.insertId, name, email, role };
-}
-
 async function approveVendor(vendorId) {
   await db.query('UPDATE wedplan_vendors SET status = ? WHERE vendor_id = ?', ['Approved', vendorId]);
 }
 
 module.exports = {
   getBootstrapData,
+  loginUser,
+  registerUser,
   createBooking,
   completeTask,
   recordPayment,
@@ -87,6 +97,5 @@ module.exports = {
   updateGuestRsvp,
   createIncident,
   submitFeedback,
-  registerUser,
   approveVendor
 };
