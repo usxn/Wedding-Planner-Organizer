@@ -1,5 +1,5 @@
 require('dotenv').config();
-const mysql = require('mysql2');
+const mysql = require('mysql2/promise');
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'sql.freedb.tech',
@@ -16,13 +16,14 @@ const pool = mysql.createPool({
 });
 
 // Verify FreeDB MySQL connection on startup
-pool.getConnection((err, connection) => {
-  if (err) {
+(async () => {
+  try {
+    const connection = await pool.getConnection();
+    console.log('Connected to FreeDB MySQL database:', process.env.DB_NAME || 'freedb_SBfpyqQo');
+    connection.release();
+  } catch (err) {
     console.warn('FreeDB MySQL connection warning (falling back until available):', err.message);
-    return;
   }
-  console.log('Connected to FreeDB MySQL database:', process.env.DB_NAME || 'freedb_SBfpyqQo');
-  connection.release();
-});
+})();
 
 module.exports = pool;
