@@ -424,7 +424,7 @@
         <button class="btn btn-primary btn-full" onclick="handleSignIn()">Sign In</button>
       </div>
 
-      <!-- Sign Up Form -->
+      <!-- Sign Up Form (Includes Quick Demo Access) -->
       <div id="signUpForm" class="hidden">
         <div class="form-group">
           <label>Full Name / Business Name</label>
@@ -447,23 +447,23 @@
           </select>
         </div>
         <button class="btn btn-primary btn-full" onclick="handleRegister()">Create Account</button>
-      </div>
 
-      <!-- Quick Demo Access -->
-      <div class="demo-divider">Quick Demo Access</div>
-      <div class="demo-grid">
-        <button class="demo-btn" style="--demo-color:#8b263e;" onclick="demoLogin('Client')">
-          <div>Client Workspace</div>
-          <span>client@wedplan.bd</span>
-        </button>
-        <button class="demo-btn" style="--demo-color:#1e3a8a;" onclick="demoLogin('Planner')">
-          <div>Planner Workspace</div>
-          <span>planner@wedplan.bd</span>
-        </button>
-        <button class="demo-btn" style="--demo-color:#0f766e;" onclick="demoLogin('Vendor')">
-          <div>Vendor Portal</div>
-          <span>vendor@wedplan.bd</span>
-        </button>
+        <!-- Quick Demo Access (Available Only in Create Account) -->
+        <div class="demo-divider">Quick Demo Access</div>
+        <div class="demo-grid">
+          <button class="demo-btn" style="--demo-color:#8b263e;" onclick="demoLogin('Client')">
+            <div>Client Workspace</div>
+            <span>client@wedplan.bd</span>
+          </button>
+          <button class="demo-btn" style="--demo-color:#1e3a8a;" onclick="demoLogin('Planner')">
+            <div>Planner Workspace</div>
+            <span>planner@wedplan.bd</span>
+          </button>
+          <button class="demo-btn" style="--demo-color:#0f766e;" onclick="demoLogin('Vendor')">
+            <div>Vendor Portal</div>
+            <span>vendor@wedplan.bd</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
